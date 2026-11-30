@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Sistem Jaringan — Net.System</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div class="noise-overlay"></div>
 
 <div class="bg-blobs">
     <div class="blob blob-1"></div>
@@ -52,23 +54,23 @@
 
     <!-- PAGE: BERANDA -->
     <section class="page active" id="page-home">
-        <div class="hero lg">
+        <div class="hero lg tilt-card">
             <h2>Jelajahi Dunia Jaringan</h2>
             <p>Pahami cara komputer saling terhubung, berbagi data, dan berkomunikasi dalam satu sistem yang efisien.</p>
         </div>
 
         <div class="stats-grid">
-            <div class="lg stat-card">
+            <div class="lg stat-card tilt-card">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                 <div class="num">5</div>
                 <div class="lbl">Jenis</div>
             </div>
-            <div class="lg stat-card">
+            <div class="lg stat-card tilt-card">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
                 <div class="num">7</div>
                 <div class="lbl">Perangkat</div>
             </div>
-            <div class="lg stat-card">
+            <div class="lg stat-card tilt-card">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4M7 17l3-3M17 17l-3-3"/></svg>
                 <div class="num">5</div>
                 <div class="lbl">Topologi</div>
@@ -97,27 +99,27 @@
     <!-- PAGE: MATERI -->
     <section class="page" id="page-materi">
         <div class="section-title">Materi Pembelajaran</div>
-        <div class="lg materi-card" data-detail="pengertian">
+        <div class="lg materi-card tilt-card" data-detail="pengertian">
             <div class="materi-icon">🌐</div>
             <div class="materi-info"><h4>Pengertian Sistem Jaringan</h4><p>Dasar-dasar jaringan komputer</p></div>
             <div class="materi-arrow">›</div>
         </div>
-        <div class="lg materi-card" data-detail="jenis">
+        <div class="lg materi-card tilt-card" data-detail="jenis">
             <div class="materi-icon">📡</div>
             <div class="materi-info"><h4>Jenis-Jenis Jaringan</h4><p>PAN, LAN, MAN, WAN, WLAN</p></div>
             <div class="materi-arrow">›</div>
         </div>
-        <div class="lg materi-card" data-detail="perangkat">
+        <div class="lg materi-card tilt-card" data-detail="perangkat">
             <div class="materi-icon">🖥️</div>
             <div class="materi-info"><h4>Perangkat Jaringan</h4><p>Router, Switch, Hub, Modem, dll</p></div>
             <div class="materi-arrow">›</div>
         </div>
-        <div class="lg materi-card" data-detail="caraKerja">
+        <div class="lg materi-card tilt-card" data-detail="caraKerja">
             <div class="materi-icon">🔄</div>
             <div class="materi-info"><h4>Cara Kerja Jaringan</h4><p>Client-Server & Peer-to-Peer</p></div>
             <div class="materi-arrow">›</div>
         </div>
-        <div class="lg materi-card" data-detail="kelebihan">
+        <div class="lg materi-card tilt-card" data-detail="kelebihan">
             <div class="materi-icon">⚖️</div>
             <div class="materi-info"><h4>Kelebihan & Kekurangan</h4><p>Pro dan kontra sistem jaringan</p></div>
             <div class="materi-arrow">›</div>
@@ -199,7 +201,7 @@
     <!-- PAGE: SPEED TEST -->
     <section class="page" id="page-speed">
         <div class="section-title">Speed Test</div>
-        <div class="lg" style="padding: 24px; text-align: center; border-radius: 30px;">
+        <div class="lg tilt-card" style="padding: 24px; text-align: center; border-radius: 30px;">
             <div class="gauge-box">
                 <svg viewBox="0 0 220 130">
                     <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="12" stroke-linecap="round"/>
@@ -275,5 +277,23 @@
 </div>
 
 <script src="script.js"></script>
+
+<!-- SCRIPT TILT 3D -->
+<script>
+document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y - rect.height / 2) / rect.height) * -10;
+        const rotateY = ((x - rect.width / 2) / rect.width) * 10;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+    });
+});
+</script>
+
 </body>
-                    </html>
+                </html>
