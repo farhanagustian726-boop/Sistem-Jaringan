@@ -22,7 +22,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* 1. AURORA MESH BACKGROUND (Lebih hidup dari blob biasa) */
+/* AURORA MESH BACKGROUND */
 .bg-blobs { position: fixed; inset: 0; z-index: -3; overflow: hidden; background: var(--bg); }
 .blob { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.6; mix-blend-mode: screen; animation: auroraFloat 20s ease-in-out infinite alternate; }
 .blob-1 { width: 500px; height: 500px; background: radial-gradient(circle, #00f0ff, transparent 70%); top: -20%; left: -10%; }
@@ -34,13 +34,13 @@ body {
     100% { transform: translate(-40px, 20px) scale(0.9) rotate(360deg); }
 }
 
-/* 2. NOISE TEXTURE (Bikin kaca bertekstur fisik) */
+/* NOISE TEXTURE */
 .noise-overlay {
     position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: 0.05;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* 3. INTRO */
+/* INTRO */
 #intro {
     position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: var(--bg); transition: opacity 0.8s ease, transform 0.8s ease;
@@ -60,7 +60,7 @@ body {
 
 .app { max-width: 520px; margin: 0 auto; min-height: 100vh; padding: 24px 20px 120px; }
 
-/* 4. LIQUID GLASS ULTRA */
+/* LIQUID GLASS ULTRA */
 .lg {
     background: var(--glass);
     backdrop-filter: blur(20px) saturate(200%);
@@ -74,8 +74,6 @@ body {
     transform-style: preserve-3d;
     transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
 }
-
-/* 5. SHIMMER BORDER (Kilau muter di pinggir kaca) */
 .lg::after {
     content: ''; position: absolute; inset: 0; border-radius: 24px; padding: 2px;
     background: linear-gradient(135deg, rgba(0, 240, 255, 0.6), transparent 40%, transparent 60%, rgba(217, 70, 239, 0.6));
@@ -172,6 +170,51 @@ body {
 .sim-packet { position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 0 20px var(--cyan), 0 0 40px var(--cyan); transform: translate(-50%, -50%); z-index: 3; display: none; }
 .sim-status { text-align: center; font-size: 0.9rem; color: var(--cyan); min-height: 24px; margin-bottom: 16px; font-weight: 700; letter-spacing: 0.5px; }
 
+/* TERMINAL LOG SIMULASI */
+.terminal-log {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.75rem;
+    color: #4ade80;
+    height: 120px;
+    overflow-y: auto;
+    margin-bottom: 16px;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+}
+.log-line { margin-bottom: 4px; line-height: 1.4; opacity: 0; animation: fadeInLog 0.3s forwards; }
+.log-line.text-cyan { color: var(--cyan); }
+.log-line.text-magenta { color: var(--magenta); }
+.log-line.text-white { color: #fff; }
+.log-line.text-green-400 { color: #4ade80; }
+.log-line.text-blue-400 { color: #60a5fa; }
+@keyframes fadeInLog { to { opacity: 1; } }
+
+/* PAKET DATA BERGERAK */
+.data-packet {
+    position: absolute;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
+    z-index: 10;
+    pointer-events: none;
+    transition: transform 0.1s linear;
+}
+.data-packet::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: inherit;
+    transform: translate(-50%, -50%);
+    filter: blur(8px);
+    opacity: 0.8;
+}
+
 /* SPEED TEST */
 .gauge-box { position: relative; width: 240px; height: 140px; margin: 10px auto 24px; }
 .gauge-box svg { width: 100%; height: 100%; overflow: visible; }
@@ -219,48 +262,18 @@ body {
 .bg-logo-spin { display: flex; justify-content: center; align-items: center; margin-top: 50px; margin-bottom: 20px; opacity: 0.1; pointer-events: none; }
 .spin-slow { width: 120px; height: 120px; animation: spin 30s linear infinite; filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.5)); }
 
-/* TERMINAL LOG SIMULASI */
-.terminal-log {
-    background: rgba(0, 0, 0, 0.6);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.75rem;
-    color: #4ade80; /* Warna hijau terminal */
-    height: 120px;
-    overflow-y: auto;
-    margin-bottom: 16px;
-    box-shadow: inset 0 2px 10px rgba(0,0,0,0.8);
-    backdrop-filter: blur(10px);
+/* TOMBOL HUBUNGI DEVELOPER (WHATSAPP) */
+.wa-contact-wrapper { display: flex; justify-content: center; margin-top: 40px; margin-bottom: 20px; }
+.wa-btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 20px;
+    text-decoration: none; font-weight: 700; font-size: 0.9rem; color: #fff;
+    background: rgba(37, 211, 102, 0.1); border: 1px solid rgba(37, 211, 102, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;
 }
-.log-line { margin-bottom: 4px; line-height: 1.4; opacity: 0; animation: fadeInLog 0.3s forwards; }
-.log-line.text-cyan { color: var(--cyan); }
-.log-line.text-magenta { color: var(--magenta); }
-.log-line.text-white { color: #fff; }
-.log-line.text-green-400 { color: #4ade80; }
-.log-line.text-blue-400 { color: #60a5fa; }
-@keyframes fadeInLog { to { opacity: 1; } }
-
-/* PAKET DATA BERGERAK */
-.data-packet {
-    position: absolute;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    box-shadow: 0 0 10px currentColor;
-    z-index: 10;
-    pointer-events: none;
-    /* Animasi trail */
-    transition: transform 0.1s linear;
-}
-.data-packet::after {
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    width: 100%; height: 100%;
-    border-radius: 50%;
-    background: inherit;
-    transform: translate(-50%, -50%);
-    filter: blur(8px);
-    opacity: 0.8;
-}
+.wa-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transform: skewX(-20deg); transition: 0.6s; }
+.wa-btn:hover::before { left: 200%; }
+.wa-btn:hover { background: rgba(37, 211, 102, 0.2); border-color: rgba(37, 211, 102, 0.8); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37, 211, 102, 0.2), inset 0 1px 0 rgba(255,255,255,0.3); }
+.wa-btn svg { width: 24px; height: 24px; fill: #25D366; filter: drop-shadow(0 0 8px rgba(37, 211, 102, 0.5)); }
+.wa-btn:active { transform: scale(0.96); }
