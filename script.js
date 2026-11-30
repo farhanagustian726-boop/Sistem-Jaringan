@@ -1,15 +1,16 @@
 // ============================================
-// LOGIKA UTAMA WEB EDUKASI JARINGAN
+// LOGIKA UTAMA NAVIGASI & HALAMAN
 // ============================================
 
 const nav = document.getElementById('bottom-nav');
 const navBtns = document.querySelectorAll('.nav-btn');
 const indicator = document.getElementById('nav-indicator');
 const pages = document.querySelectorAll('.page');
-const appContainer = document.querySelector('.app');
+const pagesWrapper = document.getElementById('pages-wrapper');
 let currentPageIndex = 0;
+let isAnimating = false;
 
-// 1. Inisialisasi Indicator Kaca
+// 1. Pindah Kaca Indikator
 function moveIndicator(btn) {
     if (!btn || !nav || !indicator) return;
     const navRect = nav.getBoundingClientRect();
@@ -23,98 +24,104 @@ function moveIndicator(btn) {
     indicator.style.left = left + 'px';
 }
 
-// Set posisi awal (kasih jeda dikit biar layout udah render)
+// Set posisi awal
 setTimeout(() => { 
     if(navBtns.length > 0) moveIndicator(navBtns[0]); 
 }, 100);
 
-// 2. Efek Nimbul saat Ditekan (Active)
-navBtns.forEach(btn => {
-    // Desktop
-    btn.addEventListener('mousedown', () => indicator.classList.add('pressed'));
-    btn.addEventListener('mouseup', () => indicator.classList.remove('pressed'));
-    btn.addEventListener('mouseleave', () => indicator.classList.remove('pressed'));
+// 2. Efek Nimbul (Press & Release)
+navBtns.forEach((btn, index) => {
+    // Mouse / Desktop
+    btn.addEventListener('mousedown', () => btn.classList.add('pressed'));
+    btn.addEventListener('mouseup', () => btn.classList.remove('pressed'));
+    btn.addEventListener('mouseleave', () => btn.classList.remove('pressed'));
     
-    // Mobile
+    // Mobile Touch
     btn.addEventListener('touchstart', () => {
-        indicator.classList.add('pressed');
+        btn.classList.add('pressed');
     }, {passive: true});
     
     btn.addEventListener('touchend', () => {
-        setTimeout(() => indicator.classList.remove('pressed'), 50);
+        // Delay dikit biar efek pantulnya kerasa
+        setTimeout(() => btn.classList.remove('pressed'), 50);
     }, {passive: true});
 
-    // Klik Navigasi
+    // Logika Pindah Halaman (Klik)
     btn.addEventListener('click', () => {
-        const targetPage = btn.dataset.page;
-        const targetIndex = Array.from(navBtns).indexOf(btn);
-        
-        if (currentPageIndex === targetIndex) return; // Abaikan jika sudah di halaman ini
+        if (currentPageIndex === index || isAnimating) return; 
+        isAnimating = true;
 
-        // Geser Kaca
+        const targetPage = btn.dataset.page;
+        const nextPage = document.getElementById('page-' + targetPage);
+        const currentPage = pages[currentPageIndex];
+        const isMovingRight = index > currentPageIndex;
+
+        // 1. Geser Kaca
         moveIndicator(btn);
         
-        // Transisi Halaman
-        const currentPage = pages[currentPageIndex];
-        const nextPage = document.getElementById('page-' + targetPage);
-        const isMovingRight = targetIndex > currentPageIndex;
-
-        // Class animasi
+        // 2. Animasi Halaman Keluar
         currentPage.classList.remove('active');
-        currentPage.classList.add(isMovingRight ? 'swiping-out-left' : 'swiping-out-right');
-        nextPage.classList.add(isMovingRight ? 'swiping-in-right' : 'swiping-in-left');
-        nextPage.classList.add('active'); 
+        currentPage.classList.add(isMovingRight ? 'slide-out-left' : 'slide-out-right');
 
+        // 3. Animasi Halaman Masuk
+        nextPage.classList.add(isMovingRight ? 'slide-in-right' : 'slide-in-left');
+        // Paksa reflow
+        nextPage.offsetHeight; 
+        nextPage.classList.remove('slide-in-right', 'slide-in-left');
+        nextPage.classList.add('active');
+
+        // 4. Reset class setelah selesai (durasi 450ms)
         setTimeout(() => {
-            nextPage.classList.remove('swiping-in-right', 'swiping-in-left');
-        }, 10);
+            currentPage.classList.remove('slide-out-left', 'slide-out-right');
+            isAnimating = false;
+        }, 450);
 
-        setTimeout(() => {
-            currentPage.classList.remove('swiping-out-left', 'swiping-out-right');
-        }, 400);
-
-        // Update Status
+        // Update Status Tombol
         navBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        currentPageIndex = targetIndex;
+        currentPageIndex = index;
         
-        // Scroll otomatis ke tombol yang aktif jika nav bisa di-scroll
+        // Scroll otomatis
         btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 });
 
-// 3. Swipe Halaman (Mobile Gesture)
+// 3. Swipe Gesture Pindah Halaman
 let touchStartX = 0;
-let touchEndX = 0;
+let touchStartY = 0;
+let isSwiping = false;
 
-if(appContainer) {
-    appContainer.addEventListener('touchstart', e => {
-        touchStartX = e.changedTouches[0].screenX;
+if(pagesWrapper) {
+    pagesWrapper.addEventListener('touchstart', e => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isSwiping = true;
     }, {passive: true});
 
-    appContainer.addEventListener('touchend', e => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
+    pagesWrapper.addEventListener('touchend', e => {
+        if (!isSwiping) return;
+        isSwiping = false;
+
+        const touchEndX = e.changedTouches[0].clientX;
+        const touchEndY = e.changedTouches[0].clientY;
+        const diffX = touchStartX - touchEndX;
+        const diffY = touchStartY - touchEndY;
+
+        // Pastikan geseran lebih dominan horizontal (bukan scroll vertikal)
+        if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 60) {
+            if (diffX > 0 && currentPageIndex < navBtns.length - 1) {
+                // Swipe Kiri -> Next
+                navBtns[currentPageIndex + 1].click();
+            } else if (diffX < 0 && currentPageIndex > 0) {
+                // Swipe Kanan -> Prev
+                navBtns[currentPageIndex - 1].click();
+            }
+        }
     }, {passive: true});
 }
 
-function handleSwipe() {
-    const swipeThreshold = 50; // Minimal jarak geser
-    const diff = touchStartX - touchEndX;
-
-    if (Math.abs(diff) < swipeThreshold) return;
-
-    if (diff > 0 && currentPageIndex < navBtns.length - 1) {
-        // Swipe Kiri (Next)
-        navBtns[currentPageIndex + 1].click();
-    } else if (diff < 0 && currentPageIndex > 0) {
-        // Swipe Kanan (Prev)
-        navBtns[currentPageIndex - 1].click();
-    }
-}
-
-// Resize listener
+// Recalculate Indicator on Resize
 window.addEventListener('resize', () => {
     if(navBtns.length > 0) moveIndicator(navBtns[currentPageIndex]);
 });
