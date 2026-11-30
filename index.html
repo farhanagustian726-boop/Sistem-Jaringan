@@ -2438,4 +2438,74 @@ function runSpeedDetail() {
     const arc = document.getElementById('g-arc');
     const val = document.getElementById('g-val');
     const angle = Math.min(dl / 100, 1) * 180 - 90;
-    needle.style.transfo
+    needle.style.transform = `rotate(${angle}deg)`;
+    arc.style.strokeDasharray = `${Math.min(dl / 100, 1) * 251} 251`;
+
+    let cur = 0;
+    const t0 = performance.now();
+    const dur = 1400;
+    function animateVal(now) {
+        const t = Math.min((now - t0) / dur, 1);
+        cur = dl * t;
+        val.innerHTML = cur.toFixed(1) + ' <small>Mbps</small>';
+        if (t < 1) requestAnimationFrame(animateVal);
+    }
+    requestAnimationFrame(animateVal);
+
+    setTimeout(() => {
+        document.getElementById('m-dl').innerHTML = dl + '<small>Mbps</small>';
+        document.getElementById('m-ul').innerHTML = ul + '<small>Mbps</small>';
+        document.getElementById('m-ping').innerHTML = pg + '<small>ms</small>';
+        let label, cls;
+        if (dl < 25) { label = 'Lambat'; cls = 'slow'; }
+        else if (dl < 60) { label = 'Sedang'; cls = 'medium'; }
+        else { label = 'Cepat'; cls = 'fast'; }
+        verdict.className = 'verdict ' + cls;
+        verdict.textContent = `Hasil: ${label} — ${dl} Mbps / ${ul} Mbps / ${pg} ms`;
+        btn.disabled = false;
+        btn.textContent = 'Test Ulang';
+        speedRunning = false;
+    }, 1600);
+}
+
+/* ══════════════════════════════════════════
+   MINI PLAYER
+   ══════════════════════════════════════════ */
+let miniPlaying = false;
+document.getElementById('mini-play').addEventListener('click', function(e) {
+    e.stopPropagation();
+    miniPlaying = !miniPlaying;
+    this.innerHTML = miniPlaying
+        ? '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+});
+
+document.getElementById('mini-love').addEventListener('click', function(e) {
+    e.stopPropagation();
+    this.classList.toggle('active');
+});
+
+document.getElementById('mini-next').addEventListener('click', function(e) {
+    e.stopPropagation();
+    openDetail('topologi');
+});
+
+document.getElementById('mini-player').addEventListener('click', (e) => {
+    if (e.target.closest('.mini-btn')) return;
+    openDetail('lan');
+});
+
+/* ══════════════════════════════════════════
+   INTRO FADE OUT
+   ══════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+        const intro = document.getElementById('intro');
+        intro.classList.add('hide');
+        setTimeout(() => intro.style.display = 'none', 800);
+    }, 2200);
+});
+</script>
+
+</body>
+</html>
