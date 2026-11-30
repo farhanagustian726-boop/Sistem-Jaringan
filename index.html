@@ -2475,9 +2475,12 @@ let miniPlaying = false;
 document.getElementById('mini-play').addEventListener('click', function(e) {
     e.stopPropagation();
     miniPlaying = !miniPlaying;
-    this.innerHTML = miniPlaying
-        ? '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
-        : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    
+    if (miniPlaying) {
+        this.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+    } else {
+        this.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    }
 });
 
 document.getElementById('mini-love').addEventListener('click', function(e) {
