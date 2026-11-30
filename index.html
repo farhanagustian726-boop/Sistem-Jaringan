@@ -2065,4 +2065,377 @@ const detailData = {
             <ul><li>Jarak jangkauan 10–50 km</li><li>Menghubungkan beberapa LAN</li><li>Biasanya dikelola oleh ISP atau instansi besar</li></ul>
         `
     },
-    wa
+    wan: {
+        title: 'WAN — Wide Area Network',
+        sub: 'Jaringan area luas · Dasar',
+        html: `
+            <p><strong>WAN</strong> adalah jaringan paling luas, mencakup antar kota, negara, bahkan benua. <strong>Internet</strong> adalah contoh WAN terbesar di dunia.</p>
+            <h3>Contoh</h3>
+            <ul><li>Internet global</li><li>Jaringan ATM antar negara</li><li>Jaringan militer internasional</li></ul>
+            <h3>Kekurangan</h3>
+            <ul><li>Biaya operasional tinggi</li><li>Latensi (ping) lebih besar dari LAN</li></ul>
+        `
+    },
+    router: {
+        title: 'Router',
+        sub: 'Perangkat jaringan · Pengarah paket',
+        html: `
+            <p><strong>Router</strong> adalah perangkat yang mengarahkan paket data dari satu jaringan ke jaringan lain. Router memilih jalur terbaik berdasarkan alamat IP tujuan.</p>
+            <h3>Fungsi Utama</h3>
+            <ul>
+                <li>Menghubungkan dua jaringan berbeda (misal LAN ke internet).</li>
+                <li>Memilih jalur tercepat untuk data.</li>
+                <li>Membagi koneksi internet ke banyak perangkat.</li>
+                <li>Menjaga keamanan dengan NAT dan firewall.</li>
+            </ul>
+            <h3>Contoh</h3>
+            <p>Router WiFi di rumah yang membagi koneksi internet ke HP, laptop, dan TV.</p>
+        `
+    },
+    switch: {
+        title: 'Switch',
+        sub: 'Perangkat jaringan · Penghubung LAN',
+        html: `
+            <p><strong>Switch</strong> adalah perangkat yang menghubungkan banyak perangkat dalam satu jaringan LAN. Switch pintar karena bisa mengirim data hanya ke port tujuan (bukan ke semua port seperti hub).</p>
+            <h3>Perbedaan dengan Hub</h3>
+            <ul>
+                <li><strong>Hub:</strong> kirim data ke semua port, lambat.</li>
+                <li><strong>Switch:</strong> kirim data hanya ke port tujuan, cepat.</li>
+            </ul>
+            <h3>Fungsi</h3>
+            <ul><li>Menghubungkan banyak PC ke satu jaringan</li><li>Mengurangi tabrakan data (collision)</li><li>Meningkatkan kecepatan LAN</li></ul>
+        `
+    },
+    topologi: {
+        title: 'Topologi Jaringan',
+        sub: 'Bentuk jaringan · Interaktif',
+        html: `
+            <p><strong>Topologi</strong> adalah bentuk atau susunan bagaimana perangkat dalam jaringan saling terhubung. Ada beberapa jenis topologi yang perlu kamu tahu.</p>
+            <div class="topo-picker" id="topo-picker">
+                <button class="topo-pick active" data-topo="bus">Bus</button>
+                <button class="topo-pick" data-topo="star">Star</button>
+                <button class="topo-pick" data-topo="ring">Ring</button>
+                <button class="topo-pick" data-topo="mesh">Mesh</button>
+                <button class="topo-pick" data-topo="tree">Tree</button>
+            </div>
+            <div class="topo-svg-box" id="topo-svg-box"></div>
+            <div id="topo-desc-box"></div>
+        `
+    },
+    'client-server': {
+        title: 'Client-Server & Peer-to-Peer',
+        sub: 'Model komunikasi jaringan',
+        html: `
+            <h3>Client-Server</h3>
+            <p>Satu komputer (server) menyediakan layanan. Komputer lain (client) meminta layanan. Contoh: membuka YouTube — HP kamu (client) meminta video ke server YouTube.</p>
+            <h3>Peer-to-Peer (P2P)</h3>
+            <p>Semua komputer setara. Bisa jadi client sekaligus server. Contoh: berbagi file antar teman di sekolah, atau torrent.</p>
+            <h3>Perbandingan</h3>
+            <ul>
+                <li><strong>Client-Server:</strong> stabil, terpusat, lebih aman.</li>
+                <li><strong>P2P:</strong> sederhana, murah, cocok untuk jaringan kecil.</li>
+            </ul>
+        `
+    },
+    pan: {
+        title: 'PAN — Personal Area Network',
+        sub: 'Jaringan area pribadi',
+        html: `
+            <p><strong>PAN</strong> adalah jaringan dengan jangkauan paling kecil, sekitar 10 meter. Biasanya untuk menghubungkan perangkat pribadi.</p>
+            <h3>Contoh</h3>
+            <ul><li>Bluetooth headphone ke HP</li><li>Smartwatch ke HP</li><li>Mouse wireless ke laptop</li></ul>
+        `
+    },
+    wlan: {
+        title: 'WLAN — Wireless LAN',
+        sub: 'LAN tanpa kabel',
+        html: `
+            <p><strong>WLAN</strong> adalah LAN yang tidak menggunakan kabel, melainkan sinyal radio (WiFi). Sering kita pakai di rumah, sekolah, kafe, dan bandara.</p>
+            <h3>Kelebihan</h3>
+            <ul><li>Tidak butuh kabel</li><li>Fleksibel dan mudah dipindahkan</li><li>Cocok untuk HP dan laptop</li></ul>
+        `
+    },
+    server: {
+        title: 'Server',
+        sub: 'Perangkat penyedia layanan',
+        html: `
+            <p><strong>Server</strong> adalah komputer yang menyediakan layanan untuk komputer lain (client). Server harus menyala 24 jam dan memiliki spesifikasi tinggi.</p>
+            <h3>Jenis Server</h3>
+            <ul><li>Web server — menyajikan website</li><li>File server — menyimpan file</li><li>Database server — menyimpan data</li><li>Game server — menjalankan game online</li></ul>
+        `
+    },
+    modem: {
+        title: 'Modem',
+        sub: 'Perangkat pengubah sinyal',
+        html: `
+            <p><strong>Modem</strong> (Modulator-Demodulator) berfungsi mengubah sinyal digital menjadi sinyal analog dan sebaliknya, agar bisa dikirim lewat kabel telepon atau fiber optik.</p>
+            <p>Modem berbeda dengan router. Modem menghubungkan rumah ke jaringan ISP. Router membagi koneksi ke perangkat di rumah.</p>
+        `
+    },
+    ap: {
+        title: 'Access Point',
+        sub: 'Pemancar sinyal WiFi',
+        html: `
+            <p><strong>Access Point</strong> memancarkan sinyal WiFi agar perangkat bisa terhubung tanpa kabel. Biasanya dipasang di langit-langit kafe, kantor, atau sekolah untuk jangkauan luas.</p>
+        `
+    },
+    simulasi: {
+        title: 'Simulasi Aliran Data',
+        sub: 'Interaktif · Client ke Server',
+        html: `
+            <p>Data yang kamu kirim menempuh perjalanan dari <strong>Client → Switch → Router → Server</strong>. Klik tombol di bawah untuk melihat animasinya.</p>
+            <div class="sim-box">
+                <div class="sim-line" style="left:18%;width:18%"></div>
+                <div class="sim-line" style="left:43%;width:18%"></div>
+                <div class="sim-line" style="left:68%;width:18%"></div>
+                <div class="sim-node" id="s-client" style="left:8%"><div class="sim-box-icon">💻</div><span>Client</span></div>
+                <div class="sim-node" id="s-switch" style="left:33%"><div class="sim-box-icon">🔀</div><span>Switch</span></div>
+                <div class="sim-node" id="s-router" style="left:58%"><div class="sim-box-icon">📶</div><span>Router</span></div>
+                <div class="sim-node" id="s-server" style="right:4%"><div class="sim-box-icon">🗄️</div><span>Server</span></div>
+                <div class="sim-packet" id="sim-packet"></div>
+            </div>
+            <div class="sim-status" id="sim-status">Siap mengirim data…</div>
+            <button class="btn-glass" id="btn-sim">Kirim Data</button>
+        `
+    },
+    speed: {
+        title: 'Speed Test Simulasi',
+        sub: 'Interaktif · Edukasi',
+        html: `
+            <p>Ukur kecepatan jaringan secara simulasi di browser. Hasil tidak mencerminkan jaringan asli.</p>
+            <div class="gauge-box">
+                <svg viewBox="0 0 200 120">
+                    <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" stroke-linecap="round"/>
+                    <path id="g-arc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 251" style="transition: stroke-dasharray 1.4s cubic-bezier(0.4,0,0.2,1);"/>
+                    <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>
+                    <g class="needle" id="g-needle"><line x1="100" y1="100" x2="100" y2="30" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#22d3ee"/></g>
+                </svg>
+                <div class="gauge-val" id="g-val">0.0 <small>Mbps</small></div>
+            </div>
+            <div class="speed-metrics">
+                <div class="speed-metric"><div class="lbl">Download</div><div class="val" id="m-dl">—</div></div>
+                <div class="speed-metric"><div class="lbl">Upload</div><div class="val" id="m-ul">—</div></div>
+                <div class="speed-metric"><div class="lbl">Ping</div><div class="val" id="m-ping">—</div></div>
+            </div>
+            <div class="verdict" id="verdict">Tekan mulai untuk test</div>
+            <button class="btn-glass" id="btn-speed">Mulai Test</button>
+        `
+    }
+};
+
+/* ══════════════════════════════════════════
+   DATA TOPOLOGI (SVG + DESC)
+   ══════════════════════════════════════════ */
+const topoData = {
+    bus: {
+        svg: `<svg viewBox="0 0 320 180"><line x1="20" y1="90" x2="300" y2="90" class="topo-link" stroke-width="3"/><circle cx="60" cy="90" r="9" class="topo-node"/><circle cx="120" cy="90" r="9" class="topo-node"/><circle cx="180" cy="90" r="9" class="topo-node"/><circle cx="240" cy="90" r="9" class="topo-node"/></svg>`,
+        desc: '<h3>Topologi Bus</h3><p>Semua perangkat terhubung ke satu kabel utama (backbone).</p><p><strong>Kelebihan:</strong> hemat kabel, murah.</p><p><strong>Kekurangan:</strong> satu kabel putus = seluruh jaringan mati.</p>'
+    },
+    star: {
+        svg: `<svg viewBox="0 0 320 180"><circle cx="160" cy="90" r="12" class="topo-node" style="fill:rgba(34,211,238,0.3)"/><line x1="160" y1="90" x2="60" y2="40" class="topo-link"/><line x1="160" y1="90" x2="260" y2="40" class="topo-link"/><line x1="160" y1="90" x2="60" y2="140" class="topo-link"/><line x1="160" y1="90" x2="260" y2="140" class="topo-link"/><circle cx="60" cy="40" r="9" class="topo-node"/><circle cx="260" cy="40" r="9" class="topo-node"/><circle cx="60" cy="140" r="9" class="topo-node"/><circle cx="260" cy="140" r="9" class="topo-node"/></svg>`,
+        desc: '<h3>Topologi Star</h3><p>Semua perangkat terhubung ke satu perangkat pusat (switch).</p><p><strong>Kelebihan:</strong> kerusakan satu node tidak ganggu node lain.</p><p><strong>Kekurangan:</strong> bergantung pada switch pusat.</p>'
+    },
+    ring: {
+        svg: `<svg viewBox="0 0 320 180"><circle cx="160" cy="90" r="60" fill="none" class="topo-link" stroke-width="3"/><circle cx="160" cy="30" r="9" class="topo-node"/><circle cx="248" cy="90" r="9" class="topo-node"/><circle cx="160" cy="150" r="9" class="topo-node"/><circle cx="72" cy="90" r="9" class="topo-node"/></svg>`,
+        desc: '<h3>Topologi Ring</h3><p>Data mengalir melingkar dari satu node ke node berikutnya.</p><p><strong>Kelebihan:</strong> tidak ada tabrakan data.</p><p><strong>Kekurangan:</strong> satu node rusak bisa ganggu seluruh ring.</p>'
+    },
+    mesh: {
+        svg: `<svg viewBox="0 0 320 180"><line x1="70" y1="50" x2="160" y2="30" class="topo-link"/><line x1="160" y1="30" x2="250" y2="50" class="topo-link"/><line x1="70" y1="50" x2="70" y2="130" class="topo-link"/><line x1="250" y1="50" x2="250" y2="130" class="topo-link"/><line x1="70" y1="130" x2="160" y2="150" class="topo-link"/><line x1="160" y1="150" x2="250" y2="130" class="topo-link"/><line x1="70" y1="50" x2="250" y2="130" class="topo-link"/><line x1="250" y1="50" x2="70" y2="130" class="topo-link"/><circle cx="70" cy="50" r="9" class="topo-node"/><circle cx="160" cy="30" r="9" class="topo-node"/><circle cx="250" cy="50" r="9" class="topo-node"/><circle cx="70" cy="130" r="9" class="topo-node"/><circle cx="160" cy="150" r="9" class="topo-node"/><circle cx="250" cy="130" r="9" class="topo-node"/></svg>`,
+        desc: '<h3>Topologi Mesh</h3><p>Setiap perangkat terhubung ke semua perangkat lain.</p><p><strong>Kelebihan:</strong> sangat andal, banyak jalur alternatif.</p><p><strong>Kekurangan:</strong> butuh banyak kabel, biaya tinggi.</p>'
+    },
+    tree: {
+        svg: `<svg viewBox="0 0 320 180"><circle cx="160" cy="25" r="11" class="topo-node" style="fill:rgba(34,211,238,0.3)"/><line x1="160" y1="25" x2="90" y2="80" class="topo-link"/><line x1="160" y1="25" x2="230" y2="80" class="topo-link"/><circle cx="90" cy="80" r="9" class="topo-node"/><circle cx="230" cy="80" r="9" class="topo-node"/><line x1="90" y1="80" x2="50" y2="145" class="topo-link"/><line x1="90" y1="80" x2="130" y2="145" class="topo-link"/><line x1="230" y1="80" x2="190" y2="145" class="topo-link"/><line x1="230" y1="80" x2="270" y2="145" class="topo-link"/><circle cx="50" cy="145" r="8" class="topo-node"/><circle cx="130" cy="145" r="8" class="topo-node"/><circle cx="190" cy="145" r="8" class="topo-node"/><circle cx="270" cy="145" r="8" class="topo-node"/></svg>`,
+        desc: '<h3>Topologi Tree</h3><p>Gabungan Star dan Bus, berbentuk pohon bercabang.</p><p><strong>Kelebihan:</strong> skalabel untuk jaringan besar.</p><p><strong>Kekurangan:</strong> konfigurasi kompleks.</p>'
+    }
+};
+
+/* ══════════════════════════════════════════
+   NAVIGASI ANTAR HALAMAN
+   ══════════════════════════════════════════ */
+const pageTitles = {
+    home: 'Belajar Jaringan',
+    cari: 'Cari Materi',
+    pustaka: 'Pustaka Belajar',
+    kamu: 'Profil Kamu'
+};
+
+function goPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.querySelector(`.nav-btn[data-page="${name}"]`).classList.add('active');
+    document.getElementById('page-title').textContent = pageTitles[name] || 'Belajar Jaringan';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => goPage(btn.dataset.page));
+});
+
+/* ══════════════════════════════════════════
+   SAPAAN OTOMATIS
+   ══════════════════════════════════════════ */
+(function setGreeting() {
+    const h = new Date().getHours();
+    let greet = 'Selamat malam';
+    if (h >= 5 && h < 11) greet = 'Selamat pagi';
+    else if (h >= 11 && h < 15) greet = 'Selamat siang';
+    else if (h >= 15 && h < 18) greet = 'Selamat sore';
+    document.getElementById('greet').textContent = greet;
+})();
+
+/* ══════════════════════════════════════════
+   DETAIL OVERLAY — buka materi dari kartu manapun
+   ══════════════════════════════════════════ */
+function openDetail(key) {
+    const data = detailData[key];
+    if (!data) return;
+    const panel = document.getElementById('detail-panel');
+    panel.innerHTML = `
+        <button class="detail-close" onclick="closeDetail()">✕</button>
+        <h2>${data.title}</h2>
+        <div class="detail-sub">${data.sub}</div>
+        ${data.html}
+    `;
+    document.getElementById('detail-overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+
+    // Pasang handler khusus topologi
+    if (key === 'topologi') {
+        renderTopoDetail('bus');
+        document.querySelectorAll('.topo-pick').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.topo-pick').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderTopoDetail(btn.dataset.topo);
+            });
+        });
+    }
+
+    // Pasang handler simulasi
+    if (key === 'simulasi') {
+        document.getElementById('btn-sim').addEventListener('click', runSimDetail);
+    }
+
+    // Pasang handler speed
+    if (key === 'speed') {
+        document.getElementById('btn-speed').addEventListener('click', runSpeedDetail);
+    }
+}
+
+function closeDetail() {
+    document.getElementById('detail-overlay').classList.remove('show');
+    document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-detail]').forEach(el => {
+    el.addEventListener('click', () => openDetail(el.dataset.detail));
+});
+
+document.getElementById('detail-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'detail-overlay') closeDetail();
+});
+
+/* ══════════════════════════════════════════
+   TOPOLOGI DI DALAM DETAIL
+   ══════════════════════════════════════════ */
+function renderTopoDetail(key) {
+    const d = topoData[key];
+    document.getElementById('topo-svg-box').innerHTML = d.svg;
+    document.getElementById('topo-desc-box').innerHTML = d.desc;
+}
+
+/* ══════════════════════════════════════════
+   SIMULASI DI DALAM DETAIL
+   ══════════════════════════════════════════ */
+let simRunning = false;
+function runSimDetail() {
+    if (simRunning) return;
+    simRunning = true;
+    const btn = document.getElementById('btn-sim');
+    const status = document.getElementById('sim-status');
+    const packet = document.getElementById('sim-packet');
+    btn.disabled = true;
+    btn.textContent = 'Mengirim…';
+
+    const nodes = [
+        { el: document.getElementById('s-client'), msg: 'Client mengirim data…' },
+        { el: document.getElementById('s-switch'), msg: 'Switch meneruskan paket…' },
+        { el: document.getElementById('s-router'), msg: 'Router memilih jalur…' },
+        { el: document.getElementById('s-server'), msg: 'Server menerima data. Selesai!' }
+    ];
+    const pos = [10, 35, 60, 82];
+    let step = 0;
+
+    function animateTo(next, cb) {
+        const start = pos[step];
+        const end = pos[next];
+        const t0 = performance.now();
+        const dur = 700;
+        packet.style.display = 'block';
+        packet.style.left = start + '%';
+        function frame(now) {
+            const t = Math.min((now - t0) / dur, 1);
+            const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            packet.style.left = (start + (end - start) * e) + '%';
+            if (t < 1) requestAnimationFrame(frame);
+            else cb();
+        }
+        requestAnimationFrame(frame);
+    }
+
+    function processStep() {
+        if (step >= nodes.length) {
+            setTimeout(() => {
+                nodes.forEach(n => n.el.classList.remove('active'));
+                packet.style.display = 'none';
+                status.textContent = 'Siap mengirim data…';
+                btn.disabled = false;
+                btn.textContent = 'Kirim Data';
+                simRunning = false;
+            }, 600);
+            return;
+        }
+        nodes[step].el.classList.add('active');
+        status.textContent = nodes[step].msg;
+        if (step < nodes.length - 1) {
+            animateTo(step + 1, () => {
+                nodes[step].el.classList.remove('active');
+                step++;
+                processStep();
+            });
+        } else {
+            step++;
+            processStep();
+        }
+    }
+
+    nodes.forEach(n => n.el.classList.remove('active'));
+    step = 0;
+    setTimeout(processStep, 300);
+}
+
+/* ══════════════════════════════════════════
+   SPEED TEST DI DALAM DETAIL
+   ══════════════════════════════════════════ */
+let speedRunning = false;
+function runSpeedDetail() {
+    if (speedRunning) return;
+    speedRunning = true;
+    const btn = document.getElementById('btn-speed');
+    btn.disabled = true;
+    btn.textContent = 'Mengukur…';
+    const verdict = document.getElementById('verdict');
+    verdict.className = 'verdict';
+    verdict.textContent = 'Mengukur kecepatan…';
+    ['m-dl', 'm-ul', 'm-ping'].forEach(id => document.getElementById(id).textContent = '—');
+
+    const dl = +(15 + Math.random() * 75).toFixed(1);
+    const ul = +(3 + Math.random() * 30).toFixed(1);
+    const pg = Math.floor(8 + Math.random() * 45);
+
+    const needle = document.getElementById('g-needle');
+    const arc = document.getElementById('g-arc');
+    const val = document.getElementById('g-val');
+    const angle = Math.min(dl / 100, 1) * 180 - 90;
+    needle.style.transfo
