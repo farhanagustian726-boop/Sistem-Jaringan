@@ -37,7 +37,7 @@
     <p>Menyiapkan modul...</p>
 </div>
 
-<!-- HALAMAN WRAPPER (Kunci transisi absolute) -->
+<!-- HALAMAN WRAPPER -->
 <div class="pages-wrapper" id="pages-wrapper">
     
     <section class="page active" id="page-home">
@@ -194,7 +194,7 @@
     </a>
 </div>
 
-<!-- BOTTOM NAVIGATION (KACA INDIKATOR TUNGGAL) -->
+<!-- BOTTOM NAV -->
 <nav class="bottom-nav" id="bottom-nav">
     <div class="nav-indicator" id="nav-indicator"></div>
     <button class="nav-btn active" data-page="home">
@@ -223,7 +223,41 @@
     <div class="lg detail-panel" id="detail-panel"></div>
 </div>
 
+<!-- FITUR METEOR -->
+<button class="meteor-trigger" id="meteor-btn" title="Panggil Meteor">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+        <path d="M16 8l-4 4-4-4M12 12v6"/>
+    </svg>
+</button>
+
+<div class="meteor-modal" id="meteor-confirm">
+    <div class="meteor-card lg">
+        <h3>PANGGIL METEOR</h3>
+        <p>Anda yakin ingin memanggil?</p>
+        <button class="meteor-btn-confirm" id="confirm-meteor">PANGGIL</button>
+    </div>
+</div>
+
+<div class="meteor-modal" id="meteor-timer">
+    <div class="meteor-card lg timer-card">
+        <div class="warning-icon">⚠️</div>
+        <h3>METEOR MENDATANG</h3>
+        <div class="countdown" id="countdown">10</div>
+        <p>Dampak dalam <span id="countdown-text">10</span> detik.</p>
+    </div>
+</div>
+
+<div class="meteor-destroy" id="meteor-destroy">
+    <div class="destroy-content">
+        <h1>BUMI HANCUR</h1>
+        <p>Anda telah memanggil meteor. Tidak ada yang tersisa.</p>
+        <button class="refresh-btn lg" onclick="location.reload()">MUAT ULANG HALAMAN</button>
+    </div>
+</div>
+
 <script src="script.js"></script>
+<script src="meteor.js"></script>
 <script>
 // Script Tilt (Biar 3D)
 document.querySelectorAll('.tilt-card').forEach(card => {
@@ -240,44 +274,5 @@ document.querySelectorAll('.tilt-card').forEach(card => {
     });
 });
 </script>
-
-    <!-- TOMBOL METEOR -->
-<button class="meteor-trigger" id="meteor-btn" title="Panggil Meteor">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
-        <path d="M16 8l-4 4-4-4M12 12v6"/>
-    </svg>
-</button>
-
-<!-- POP UP KONFIRMASI -->
-<div class="meteor-modal" id="meteor-confirm">
-    <div class="meteor-card lg">
-        <h3>PANGGIL METEOR</h3>
-        <p>Anda yakin ingin memanggil?</p>
-        <button class="meteor-btn-confirm" id="confirm-meteor">PANGGIL</button>
-    </div>
-</div>
-
-<!-- POP UP TIMER -->
-<div class="meteor-modal" id="meteor-timer">
-    <div class="meteor-card lg timer-card">
-        <div class="warning-icon">⚠️</div>
-        <h3>WARNING METEOR WILL HIT YOUR WEBSITE</h3>
-        <div class="countdown" id="countdown">10</div>
-        <p>Dampak dalam <span id="countdown-text">10</span> detik.</p>
-    </div>
-</div>
-
-<!-- OVERLAY HANCUR -->
-<div class="meteor-destroy" id="meteor-destroy">
-    <div class="destroy-content">
-        <h1>BUMI HANCUR</h1>
-        <p>Anda telah memanggil meteor. Tidak ada yang tersisa.</p>
-        <button class="refresh-btn lg" onclick="location.reload()">MUAT ULANG HALAMAN</button>
-    </div>
-</div>
-
-<!-- TAMBAHKAN SCRIPT BARU INI -->
-<script src="meteor.js"></script>
 </body>
-    </html>
+                </html>
