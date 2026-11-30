@@ -11,8 +11,10 @@ let currentPageIndex = 0;
 
 // 1. Inisialisasi Indicator Kaca
 function moveIndicator(btn) {
+    if (!btn || !nav || !indicator) return;
     const navRect = nav.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
+    
     // Posisi relative terhadap container nav
     const left = btnRect.left - navRect.left + nav.scrollLeft;
     const width = btnRect.width;
@@ -21,8 +23,10 @@ function moveIndicator(btn) {
     indicator.style.left = left + 'px';
 }
 
-// Set posisi awal
-setTimeout(() => { moveIndicator(navBtns[0]); }, 100);
+// Set posisi awal (kasih jeda dikit biar layout udah render)
+setTimeout(() => { 
+    if(navBtns.length > 0) moveIndicator(navBtns[0]); 
+}, 100);
 
 // 2. Efek Nimbul saat Ditekan (Active)
 navBtns.forEach(btn => {
@@ -32,11 +36,11 @@ navBtns.forEach(btn => {
     btn.addEventListener('mouseleave', () => indicator.classList.remove('pressed'));
     
     // Mobile
-    btn.addEventListener('touchstart', (e) => {
+    btn.addEventListener('touchstart', () => {
         indicator.classList.add('pressed');
     }, {passive: true});
     
-    btn.addEventListener('touchend', (e) => {
+    btn.addEventListener('touchend', () => {
         setTimeout(() => indicator.classList.remove('pressed'), 50);
     }, {passive: true});
 
@@ -59,18 +63,14 @@ navBtns.forEach(btn => {
         currentPage.classList.remove('active');
         currentPage.classList.add(isMovingRight ? 'swiping-out-left' : 'swiping-out-right');
         nextPage.classList.add(isMovingRight ? 'swiping-in-right' : 'swiping-in-left');
-        nextPage.classList.add('active'); // Nampilin halaman baru
+        nextPage.classList.add('active'); 
 
-        // Paksa reflow & mulai animasi masuk
         setTimeout(() => {
             nextPage.classList.remove('swiping-in-right', 'swiping-in-left');
         }, 10);
 
-        // Bersihin class setelah selesai
         setTimeout(() => {
             currentPage.classList.remove('swiping-out-left', 'swiping-out-right');
-            nextPage.style.transform = '';
-            nextPage.style.opacity = '';
         }, 400);
 
         // Update Status
@@ -88,14 +88,16 @@ navBtns.forEach(btn => {
 let touchStartX = 0;
 let touchEndX = 0;
 
-appContainer.addEventListener('touchstart', e => {
-    touchStartX = e.changedTouches[0].screenX;
-}, {passive: true});
+if(appContainer) {
+    appContainer.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, {passive: true});
 
-appContainer.addEventListener('touchend', e => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-}, {passive: true});
+    appContainer.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    }, {passive: true});
+}
 
 function handleSwipe() {
     const swipeThreshold = 50; // Minimal jarak geser
@@ -112,14 +114,13 @@ function handleSwipe() {
     }
 }
 
-// Resize listener untuk re-kalkulasi posisi indicator jika layar berubah
+// Resize listener
 window.addEventListener('resize', () => {
-    moveIndicator(navBtns[currentPageIndex]);
+    if(navBtns.length > 0) moveIndicator(navBtns[currentPageIndex]);
 });
 
 // ============================================
 // LOGIKA MATERI, TOPOLOGI, SIMULASI, SPEED
-// (TETAP SAMA SEPERTI SEBELUMNYA)
 // ============================================
 const detailData = {
     pengertian: { title: 'Pengertian Sistem Jaringan', desc: 'Kumpulan komputer yang saling terhubung.', html: '<p>Sistem jaringan komputer adalah...</p>' },
