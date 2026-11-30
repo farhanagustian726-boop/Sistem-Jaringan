@@ -1656,4 +1656,413 @@ html, body {
 .topo-node { fill: rgba(34,211,238,0.2); stroke: var(--cyan); stroke-width: 2; }
 .topo-link { stroke: rgba(34,211,238,0.4); stroke-width: 1.6; fill: none; }
 
-/* ─── SIMULASI ───
+/* ─── SIMULASI ─── */
+.sim-box { position: relative; height: 200px; margin: 16px 0; border-radius: 16px; background: rgba(0,0,0,0.2); overflow: hidden; }
+.sim-line { position: absolute; height: 2px; background: rgba(34,211,238,0.25); top: 50%; transform: translateY(-50%); }
+.sim-node { position: absolute; top: 50%; transform: translateY(-50%); text-align: center; z-index: 2; }
+.sim-box-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: var(--glass-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    transition: all 0.3s ease;
+}
+.sim-node.active .sim-box-icon {
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px rgba(34,211,238,0.6);
+    transform: scale(1.1);
+}
+.sim-node span { display: block; font-size: 0.6rem; margin-top: 4px; color: var(--text-dim); }
+.sim-node.active span { color: var(--cyan); }
+.sim-packet {
+    position: absolute;
+    top: 50%;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff, var(--cyan));
+    box-shadow: 0 0 16px var(--cyan);
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    display: none;
+}
+.sim-status { text-align: center; font-size: 0.78rem; color: var(--cyan-soft); min-height: 20px; margin-bottom: 12px; }
+
+/* ─── SPEED TEST ─── */
+.gauge-box { position: relative; width: 200px; height: 120px; margin: 10px auto 16px; }
+.gauge-box svg { width: 100%; height: 100%; overflow: visible; }
+.needle { transform-origin: 100px 100px; transition: transform 1.4s cubic-bezier(0.4,0,0.2,1); filter: drop-shadow(0 0 6px var(--cyan)); }
+.gauge-val {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    font-size: 1.4rem; font-weight: 700; color: var(--cyan);
+}
+.gauge-val small { font-size: 0.6rem; color: var(--text-dim); font-weight: 400; }
+.speed-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+.speed-metric { padding: 12px 6px; border-radius: 14px; background: var(--glass); border: 1px solid var(--border); text-align: center; }
+.speed-metric .lbl { font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 4px; }
+.speed-metric .val { font-size: 1.1rem; font-weight: 700; }
+.speed-metric .val small { font-size: 0.55rem; color: var(--text-dim); font-weight: 400; }
+.verdict { padding: 12px; border-radius: 14px; font-size: 0.8rem; font-weight: 600; text-align: center; background: var(--glass); border: 1px solid var(--border); transition: all 0.4s ease; }
+.verdict.slow { background: rgba(239,68,68,0.15); color: #fca5a5; border-color: rgba(239,68,68,0.35); }
+.verdict.medium { background: rgba(234,179,8,0.15); color: #fde047; border-color: rgba(234,179,8,0.35); }
+.verdict.fast { background: rgba(34,197,94,0.15); color: #86efac; border-color: rgba(34,197,94,0.35); }
+
+.btn-glass {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--glass-3);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-hi);
+    color: var(--text);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.25s ease;
+}
+.btn-glass:active { transform: scale(0.97); }
+.btn-glass:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ─── VIEWPORT RESPONSIVE ─── */
+@media (min-width: 481px) {
+    .app { padding-top: 30px; }
+    .mini-player { bottom: 88px; }
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+</div>
+
+<!-- INTRO -->
+<div id="intro">
+    <svg viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="10" fill="#22d3ee"/>
+        <circle cx="60" cy="20" r="7" fill="none" stroke="#22d3ee" stroke-width="2"/>
+        <circle cx="100" cy="80" r="7" fill="none" stroke="#67e8f9" stroke-width="2"/>
+        <circle cx="20" cy="80" r="7" fill="none" stroke="#67e8f9" stroke-width="2"/>
+        <line x1="60" y1="30" x2="60" y2="50" stroke="#22d3ee" stroke-width="2"/>
+        <line x1="93" y1="75" x2="68" y2="64" stroke="#67e8f9" stroke-width="2"/>
+        <line x1="27" y1="75" x2="52" y2="64" stroke="#67e8f9" stroke-width="2"/>
+    </svg>
+    <h1>SISTEM JARINGAN</h1>
+    <p>Menyiapkan modul belajar…</p>
+</div>
+
+<!-- APP -->
+<div class="app">
+
+    <!-- HEADER + SEARCH (GLOBAL) -->
+    <div class="top-bar">
+        <h2 id="greet">Selamat malam</h2>
+        <h1 id="page-title">Belajar Jaringan</h1>
+    </div>
+
+    <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="search-input" placeholder="Cari materi jaringan...">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="stroke: var(--cyan);"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </div>
+
+    <!-- ═══════════ PAGE 1: BERANDA ═══════════ -->
+    <section class="page active" id="page-home">
+        <div class="quick-grid">
+            <div class="lg quick-card" data-detail="lan">
+                <div class="quick-thumb" style="--c1:#22d3ee;--c2:#3b82f6"></div>
+                <h4>LAN</h4>
+                <p>Local Area Network</p>
+            </div>
+            <div class="lg quick-card" data-detail="man">
+                <div class="quick-thumb" style="--c1:#a78bfa;--c2:#3b82f6"></div>
+                <h4>MAN</h4>
+                <p>Metropolitan Area</p>
+            </div>
+            <div class="lg quick-card" data-detail="wan">
+                <div class="quick-thumb" style="--c1:#67e8f9;--c2:#a78bfa"></div>
+                <h4>WAN</h4>
+                <p>Wide Area Network</p>
+            </div>
+            <div class="lg quick-card" data-detail="router">
+                <div class="quick-thumb" style="--c1:#3b82f6;--c2:#22d3ee"></div>
+                <h4>Router</h4>
+                <p>Perangkat jaringan</p>
+            </div>
+            <div class="lg quick-card" data-detail="switch">
+                <div class="quick-thumb" style="--c1:#a78bfa;--c2:#67e8f9"></div>
+                <h4>Switch</h4>
+                <p>Perangkat jaringan</p>
+            </div>
+            <div class="lg quick-card" data-detail="topologi">
+                <div class="quick-thumb" style="--c1:#22d3ee;--c2:#a78bfa"></div>
+                <h4>Topologi</h4>
+                <p>Bentuk jaringan</p>
+            </div>
+        </div>
+
+        <div class="lg streak-card">
+            <div class="streak-fire">🔥</div>
+            <div>
+                <h4>1 hari berturut-turut</h4>
+                <p>Pertahankan belajarmu setiap hari</p>
+            </div>
+        </div>
+
+        <div class="chips">
+            <button class="chip active">Semua</button>
+            <button class="chip">Dasar</button>
+            <button class="chip">Perangkat</button>
+            <button class="chip">Topologi</button>
+            <button class="chip">Latihan</button>
+            <button class="chip">Simulasi</button>
+            <button class="chip">Cepat</button>
+        </div>
+
+        <div class="section-head">
+            <h3>Lanjutkan</h3>
+            <span>Lihat semua</span>
+        </div>
+        <div class="carousel">
+            <div class="lg carousel-card" data-detail="lan">
+                <div class="carousel-thumb" style="--c1:#22d3ee;--c2:#3b82f6"></div>
+                <h4>LAN</h4>
+                <p>Local Area Network</p>
+            </div>
+            <div class="lg carousel-card" data-detail="topologi">
+                <div class="carousel-thumb" style="--c1:#a78bfa;--c2:#22d3ee"></div>
+                <h4>Topologi Star</h4>
+                <p>Bentuk jaringan</p>
+            </div>
+            <div class="lg carousel-card" data-detail="router">
+                <div class="carousel-thumb" style="--c1:#3b82f6;--c2:#a78bfa"></div>
+                <h4>Cara Kerja Router</h4>
+                <p>Perangkat jaringan</p>
+            </div>
+        </div>
+
+        <div class="section-head">
+            <h3>Andalanmu</h3>
+        </div>
+        <div class="small-grid">
+            <div class="lg small-card" data-detail="pan">
+                <div class="small-thumb" style="--c1:#22d3ee;--c2:#3b82f6"></div>
+                <h4>PAN</h4>
+            </div>
+            <div class="lg small-card" data-detail="wlan">
+                <div class="small-thumb" style="--c1:#a78bfa;--c2:#67e8f9"></div>
+                <h4>WLAN</h4>
+            </div>
+            <div class="lg small-card" data-detail="server">
+                <div class="small-thumb" style="--c1:#3b82f6;--c2:#22d3ee"></div>
+                <h4>Server</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ PAGE 2: CARI ═══════════ -->
+    <section class="page" id="page-cari">
+        <div class="tab-row">
+            <button class="tab-btn active">Materi</button>
+            <button class="tab-btn">Perangkat</button>
+        </div>
+
+        <div class="section-head"><h3>Terakhir diputar</h3></div>
+        <div class="carousel">
+            <div class="lg carousel-card" data-detail="lan"><div class="carousel-thumb" style="--c1:#22d3ee;--c2:#3b82f6"></div><h4>LAN</h4><p>Dasar</p></div>
+            <div class="lg carousel-card" data-detail="router"><div class="carousel-thumb" style="--c1:#a78bfa;--c2:#22d3ee"></div><h4>Router</h4><p>Perangkat</p></div>
+            <div class="lg carousel-card" data-detail="topologi"><div class="carousel-thumb" style="--c1:#3b82f6;--c2:#a78bfa"></div><h4>Topologi</h4><p>Bentuk</p></div>
+            <div class="lg carousel-card" data-detail="switch"><div class="carousel-thumb" style="--c1:#67e8f9;--c2:#3b82f6"></div><h4>Switch</h4><p>Perangkat</p></div>
+        </div>
+
+        <div class="section-head"><h3>Paling sering dibaca</h3></div>
+        <div class="top-list">
+            <div class="lg top-item" data-detail="lan"><div class="top-num">1</div><div class="top-thumb" style="background:linear-gradient(135deg,#22d3ee,#3b82f6)"></div><div class="top-info"><h4>Apa itu LAN</h4><p>Local Area Network dasar</p></div></div>
+            <div class="lg top-item" data-detail="router"><div class="top-num">2</div><div class="top-thumb" style="background:linear-gradient(135deg,#a78bfa,#22d3ee)"></div><div class="top-info"><h4>Fungsi Router</h4><p>Mengarahkan paket data</p></div></div>
+            <div class="lg top-item" data-detail="topologi"><div class="top-num">3</div><div class="top-thumb" style="background:linear-gradient(135deg,#3b82f6,#a78bfa)"></div><div class="top-info"><h4>Topologi Star</h4><p>Bentuk jaringan bintang</p></div></div>
+            <div class="lg top-item" data-detail="client-server"><div class="top-num">4</div><div class="top-thumb" style="background:linear-gradient(135deg,#67e8f9,#3b82f6)"></div><div class="top-info"><h4>Client-Server</h4><p>Model komunikasi</p></div></div>
+            <div class="lg top-item" data-detail="switch"><div class="top-num">5</div><div class="top-thumb" style="background:linear-gradient(135deg,#22d3ee,#a78bfa)"></div><div class="top-info"><h4>Fungsi Switch</h4><p>Perangkat penghubung</p></div></div>
+            <div class="lg top-item" data-detail="wan"><div class="top-num">6</div><div class="top-thumb" style="background:linear-gradient(135deg,#3b82f6,#67e8f9)"></div><div class="top-info"><h4>Apa itu WAN</h4><p>Wide Area Network</p></div></div>
+        </div>
+
+        <div class="section-head"><h3>Perangkat Favorit</h3></div>
+        <div class="circle-row">
+            <div class="circle-item" data-detail="router"><div class="circle-photo" style="background:linear-gradient(135deg,#22d3ee,#3b82f6)"></div><span>Router</span></div>
+            <div class="circle-item" data-detail="switch"><div class="circle-photo" style="background:linear-gradient(135deg,#a78bfa,#22d3ee)"></div><span>Switch</span></div>
+            <div class="circle-item" data-detail="server"><div class="circle-photo" style="background:linear-gradient(135deg,#3b82f6,#a78bfa)"></div><span>Server</span></div>
+            <div class="circle-item" data-detail="modem"><div class="circle-photo" style="background:linear-gradient(135deg,#67e8f9,#3b82f6)"></div><span>Modem</span></div>
+            <div class="circle-item" data-detail="ap"><div class="circle-photo" style="background:linear-gradient(135deg,#22d3ee,#a78bfa)"></div><span>Access Point</span></div>
+        </div>
+
+        <div class="section-head"><h3>Jelajahi semua</h3></div>
+        <div class="chips" style="margin-top:0;">
+            <button class="chip">LAN</button>
+            <button class="chip">MAN</button>
+            <button class="chip">WAN</button>
+            <button class="chip">WLAN</button>
+            <button class="chip">Topologi</button>
+        </div>
+    </section>
+
+    <!-- ═══════════ PAGE 3: PUSTAKA ═══════════ -->
+    <section class="page" id="page-pustaka">
+        <div class="scroll-tabs">
+            <button class="scroll-tab active">Semua</button>
+            <button class="scroll-tab">Materi</button>
+            <button class="scroll-tab">Video</button>
+            <button class="scroll-tab">Topologi</button>
+            <button class="scroll-tab">Quiz</button>
+            <button class="scroll-tab">Simulasi</button>
+        </div>
+
+        <div class="lg dropdown">
+            <span>Tanggal ditambahkan</span>
+            <span>▾</span>
+        </div>
+
+        <div class="lg playlist-card" data-detail="lan">
+            <div class="playlist-banner"></div>
+            <h4>Dasar Jaringan</h4>
+            <p>12 materi · 6 topik</p>
+        </div>
+
+        <div class="section-head"><h3>Koleksi</h3></div>
+        <div class="collection-list">
+            <div class="lg collect-item"><div class="collect-icon">❤️</div><span>Disukai</span><span class="arrow">›</span></div>
+            <div class="lg collect-item"><div class="collect-icon">⬇️</div><span>Diunduh</span><span class="arrow">›</span></div>
+            <div class="lg collect-item"><div class="collect-icon">🔖</div><span>Tersimpan</span><span class="arrow">›</span></div>
+            <div class="lg collect-item"><div class="collect-icon">📶</div><span>Materi Offline</span><span class="arrow">›</span></div>
+            <div class="lg collect-item"><div class="collect-icon">🏆</div><span>Nilai Quiz</span><span class="arrow">›</span></div>
+            <div class="lg collect-item"><div class="collect-icon">📤</div><span>Materi Diunggah</span><span class="arrow">›</span></div>
+        </div>
+    </section>
+
+    <!-- ═══════════ PAGE 4: KAMU ═══════════ -->
+    <section class="page" id="page-kamu">
+        <h1 class="profile-title">Kamu</h1>
+
+        <div class="lg streak-card" style="margin-top:0;">
+            <div class="streak-fire">🔥</div>
+            <div>
+                <h4>1 hari berturut-turut</h4>
+                <p>Terus belajar biar makin paham</p>
+            </div>
+        </div>
+
+        <div class="menu-list" style="margin-top:18px;">
+            <div class="lg menu-item"><div class="menu-icon">🕐</div><span>Riwayat Belajar</span><span class="arrow">›</span></div>
+            <div class="lg menu-item"><div class="menu-icon">📊</div><span>Statistik dan Recap</span><span class="arrow">›</span></div>
+            <div class="lg menu-item"><div class="menu-icon">👥</div><span>Belajar Bersama</span><span class="arrow">›</span></div>
+            <div class="lg menu-item"><div class="menu-icon">🖥️</div><span>Kenali Perangkat</span><span class="arrow">›</span></div>
+            <div class="lg menu-item"><div class="menu-icon">⚙️</div><span>Pengaturan Belajar</span><span class="arrow">›</span></div>
+        </div>
+
+        <div class="section-head"><h3>Akun</h3></div>
+        <div class="accounts">
+            <div class="lg account-card">
+                <div class="acc-icon">🎓</div>
+                <h4>Google Classroom</h4>
+                <button class="acc-btn">Masuk</button>
+            </div>
+            <div class="lg account-card">
+                <div class="acc-icon">📝</div>
+                <h4>Tugas Sekolah</h4>
+                <button class="acc-btn">Hubungkan</button>
+            </div>
+        </div>
+
+        <div class="menu-list">
+            <div class="lg menu-item"><div class="menu-icon">⚙️</div><span>Pengaturan</span><span class="arrow">›</span></div>
+            <div class="lg menu-item"><div class="menu-icon">ℹ️</div><span>Tentang</span><span class="arrow">›</span></div>
+        </div>
+    </section>
+
+</div>
+
+<!-- MINI PLAYER -->
+<div class="mini-player" id="mini-player">
+    <div class="mini-thumb"></div>
+    <div class="mini-info">
+        <h5>Sedang Belajar: Sistem Jaringan</h5>
+        <p>LAN — Local Area Network</p>
+    </div>
+    <div class="mini-controls">
+        <button class="mini-btn love" id="mini-love">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9C1 9 3 5 6.5 5 8.5 5 10.5 6.5 12 8.5 13.5 6.5 15.5 5 17.5 5 21 5 23 9 21.5 12 19 16.5 12 21 12 21z"/></svg>
+        </button>
+        <button class="mini-btn play" id="mini-play">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="mini-btn" id="mini-next">
+            <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+    </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+    <button class="nav-btn active" data-page="home">
+        <svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Beranda</span>
+    </button>
+    <button class="nav-btn" data-page="cari">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <span>Cari</span>
+    </button>
+    <button class="nav-btn" data-page="pustaka">
+        <svg viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 4h2v16h-2"/></svg>
+        <span>Pustaka</span>
+    </button>
+    <button class="nav-btn" data-page="kamu">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        <span>Kamu</span>
+    </button>
+</nav>
+
+<!-- DETAIL OVERLAY -->
+<div id="detail-overlay">
+    <div class="lg detail-panel" id="detail-panel"></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   DATA MATERI — semua konten edukasi
+   ══════════════════════════════════════════ */
+const detailData = {
+    lan: {
+        title: 'LAN — Local Area Network',
+        sub: 'Jaringan area lokal · Dasar',
+        html: `
+            <p><strong>LAN (Local Area Network)</strong> adalah jaringan komputer yang mencakup area kecil seperti rumah, sekolah, kantor, atau kafe. Jarak jangkauannya biasanya tidak lebih dari 1 km.</p>
+            <h3>Contoh Penggunaan</h3>
+            <ul>
+                <li>WiFi rumah untuk menghubungkan HP, laptop, dan TV.</li>
+                <li>Lab komputer sekolah yang saling terhubung.</li>
+                <li>Kantor dengan printer bersama.</li>
+            </ul>
+            <h3>Kelebihan</h3>
+            <ul><li>Transfer data cepat</li><li>Murah karena perangkat bisa dipakai bersama</li><li>Mudah dikelola</li></ul>
+            <h3>Kekurangan</h3>
+            <ul><li>Jangkauan terbatas</li><li>Butuh perangkat pusat (switch/router)</li></ul>
+        `
+    },
+    man: {
+        title: 'MAN — Metropolitan Area Network',
+        sub: 'Jaringan area metropolitan · Dasar',
+        html: `
+            <p><strong>MAN</strong> mencakup area yang lebih besar dari LAN, biasanya satu kota penuh. Contohnya jaringan antar kantor cabang bank di satu kota.</p>
+            <h3>Ciri-ciri</h3>
+            <ul><li>Jarak jangkauan 10–50 km</li><li>Menghubungkan beberapa LAN</li><li>Biasanya dikelola oleh ISP atau instansi besar</li></ul>
+        `
+    },
+    wa
