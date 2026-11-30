@@ -107,69 +107,120 @@ document.querySelectorAll('.topo-tab').forEach(tab => {
     });
 });
 
-// --- SIMULASI ---
+// --- SIMULASI BARU (PAKET BERWARNA & TERMINAL LOG) ---
 let simRunning = false;
 function runSim() {
     if (simRunning) return;
     simRunning = true;
-    const status = document.getElementById('sim-status');
-    const packet = document.getElementById('sim-packet');
+
     const btn = document.getElementById('btn-sim');
-    btn.disabled = true;
-    btn.textContent = 'Mengirim…';
-
+    const status = document.getElementById('sim-status');
+    const logBox = document.getElementById('terminal-log');
+    const packetContainer = document.getElementById('packet-container');
     const nodes = [
-        { el: document.getElementById('s-client'), msg: 'Client mengirim data…' },
-        { el: document.getElementById('s-switch'), msg: 'Switch meneruskan paket…' },
-        { el: document.getElementById('s-router'), msg: 'Router memilih jalur…' },
-        { el: document.getElementById('s-server'), msg: 'Server menerima data.' }
+        document.getElementById('s-client'),
+        document.getElementById('s-switch'),
+        document.getElementById('s-router'),
+        document.getElementById('s-server')
     ];
-    const pos = [10, 35, 60, 82];
-    let step = 0;
-
-    function animateTo(next, cb) {
-        const start = pos[step];
-        const end = pos[next];
-        const t0 = performance.now();
-        packet.style.display = 'block';
-        packet.style.left = start + '%';
-        function frame(now) {
-            const t = Math.min((now - t0) / 700, 1);
-            packet.style.left = (start + (end - start) * t) + '%';
-            if (t < 1) requestAnimationFrame(frame); else cb();
-        }
-        requestAnimationFrame(frame);
+    
+    btn.disabled = true;
+    btn.textContent = 'Transmitting…';
+    status.textContent = 'Transmitting data packets…';
+    packetContainer.innerHTML = '';
+    
+    // Fungsi untuk nambah log
+    function addLog(text, colorClass = 'text-cyan') {
+        const div = document.createElement('div');
+        div.className = `log-line ${colorClass}`;
+        div.textContent = text;
+        logBox.appendChild(div);
+        logBox.scrollTop = logBox.scrollHeight;
     }
 
+    addLog('> Initiating connection...', 'text-white');
+    addLog('> Sending data packets...');
+
+    // Warna protokol
+    const colors = ['#00f0ff', '#d946ef', '#3b82f6', '#4ade80'];
+
+    // Fungsi membuat paket
+    function spawnPacket(startNode, endNode, color, delay) {
+        setTimeout(() => {
+            const rectStart = startNode.getBoundingClientRect();
+            const rectEnd = endNode.getBoundingClientRect();
+            const rectBox = document.getElementById('sim-box').getBoundingClientRect();
+            
+            // Posisi tengah node (relatif ke sim-box)
+            const startX = rectStart.left - rectBox.left + (rectStart.width / 2);
+            const startY = rectStart.top - rectBox.top + (rectStart.height / 2);
+            const endX = rectEnd.left - rectBox.left + (rectEnd.width / 2);
+            const endY = rectEnd.top - rectBox.top + (rectEnd.height / 2);
+
+            const p = document.createElement('div');
+            p.className = 'data-packet';
+            p.style.backgroundColor = color;
+            p.style.color = color;
+            p.style.left = startX + 'px';
+            p.style.top = startY + 'px';
+            packetContainer.appendChild(p);
+
+            // Animasi bergerak (pakai Web Animations API biar smooth)
+            const anim = p.animate([
+                { transform: `translate(-50%, -50%) scale(0)`, opacity: 0 },
+                { transform: `translate(-50%, -50%) scale(1)`, opacity: 1, offset: 0.1 },
+                { transform: `translate(calc(-50% + ${endX - startX}px), calc(-50% + ${endY - startY}px)) scale(0.5)`, opacity: 0 }
+            ], {
+                duration: 600,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                fill: 'forwards'
+            });
+
+            anim.onfinish = () => p.remove();
+
+        }, delay);
+    }
+
+    // Urutan node
+    const pos = [nodes[0], nodes[1], nodes[2], nodes[3]];
+    let step = 0;
+
     function processStep() {
-        if (step >= nodes.length) {
+        if (step >= pos.length - 1) {
+            // Selesai
             setTimeout(() => {
-                nodes.forEach(n => n.el.classList.remove('active'));
-                packet.style.display = 'none';
-                status.textContent = 'Selesai.';
+                nodes.forEach(n => n.classList.remove('active'));
+                status.textContent = 'Data transmission complete.';
+                addLog('> Transmission complete. Status: OK', 'text-green-400'); // Tambahkan text-green-400 di CSS jika belum
                 btn.disabled = false;
                 btn.textContent = 'Kirim Data';
                 simRunning = false;
-            }, 600);
+            }, 800);
             return;
         }
-        nodes[step].el.classList.add('active');
-        status.textContent = nodes[step].msg;
-        if (step < nodes.length - 1) {
-            animateTo(step + 1, () => {
-                nodes[step].el.classList.remove('active');
-                step++;
-                processStep();
-            });
-        } else {
-            step++;
-            processStep();
+
+        // Aktifkan node
+        nodes[step].classList.add('active');
+        nodes[step+1].classList.add('active');
+        
+        // Spawn paket (bikin 3 paket sekaligus tiap tahap biar rame)
+        for (let i = 0; i < 3; i++) {
+            spawnPacket(pos[step], pos[step+1], colors[i], i * 100);
         }
+
+        // Log
+        if (step === 0) addLog(`[CLIENT] Sending packet to SWITCH...`, 'text-cyan');
+        if (step === 1) addLog(`[SWITCH] Forwarding packet to ROUTER...`, 'text-magenta');
+        if (step === 2) addLog(`[ROUTER] Routing packet to SERVER...`, 'text-blue-400');
+
+        step++;
+        setTimeout(processStep, 800); // jeda antar tahap
     }
-    nodes.forEach(n => n.el.classList.remove('active'));
-    step = 0;
+
+    // Mulai animasi
+    nodes.forEach(n => n.classList.remove('active'));
     setTimeout(processStep, 300);
-}
+        }
 
 // --- SPEED TEST ---
 let speedRunning = false;
