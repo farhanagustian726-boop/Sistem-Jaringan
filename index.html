@@ -52,50 +52,50 @@
         <input type="text" placeholder="Cari materi jaringan...">
     </div>
 
-    <!-- PAGE: BERANDA -->
-    <section class="page" id="page-simulasi">
-    <div class="section-title">Simulasi Data</div>
-    
-    <!-- KANVAS SIMULASI -->
-    <div class="lg sim-box" id="sim-box">
-        <!-- Garis penghubung -->
-        <div class="sim-line" style="left:15%;width:20%"></div>
-        <div class="sim-line" style="left:40%;width:20%"></div>
-        <div class="sim-line" style="left:65%;width:20%"></div>
-        
-        <!-- Node -->
-        <div class="sim-node" id="s-client" style="left:6%"><div class="sim-box-icon">💻</div><span>CLIENT</span></div>
-        <div class="sim-node" id="s-switch" style="left:31%"><div class="sim-box-icon">🔀</div><span>SWITCH</span></div>
-        <div class="sim-node" id="s-router" style="left:56%"><div class="sim-box-icon">📶</div><span>ROUTER</span></div>
-        <div class="sim-node" id="s-server" style="right:6%"><div class="sim-box-icon">🗄️</div><span>SERVER</span></div>
-        
-        <!-- Container paket data (akan diisi JS) -->
-        <div id="packet-container"></div>
-    </div>
+    <!-- PAGE 1: BERANDA -->
+    <section class="page active" id="page-home">
+        <div class="hero lg tilt-card">
+            <h2>Jelajahi Dunia Jaringan</h2>
+            <p>Pahami cara komputer saling terhubung, berbagi data, dan berkomunikasi dalam satu sistem yang efisien.</p>
+        </div>
 
-    <!-- TERMINAL LOG -->
-    <div class="terminal-log" id="terminal-log">
-        <div class="log-line text-cyan">> System ready. Waiting for input...</div>
-    </div>
+        <div class="stats-grid">
+            <div class="lg stat-card tilt-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <div class="num">5</div>
+                <div class="lbl">Jenis</div>
+            </div>
+            <div class="lg stat-card tilt-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <div class="num">7</div>
+                <div class="lbl">Perangkat</div>
+            </div>
+            <div class="lg stat-card tilt-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4M7 17l3-3M17 17l-3-3"/></svg>
+                <div class="num">5</div>
+                <div class="lbl">Topologi</div>
+            </div>
+        </div>
 
-    <div class="sim-status" id="sim-status" style="margin-top: 10px;">Siap mengirim data…</div>
-    <button class="btn-primary" id="btn-sim">Kirim Data</button>
+        <button class="btn-primary" onclick="document.querySelector('.nav-btn[data-page=\'materi\']').click()">
+            Mulai Belajar
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
 
-    <!-- LOGO SPIN KOSONG -->
-    <div class="bg-logo-spin">
-        <svg viewBox="0 0 120 120" fill="none" class="spin-slow">
-            <circle cx="60" cy="60" r="12" fill="#00f0ff" filter="drop-shadow(0 0 10px #00f0ff)"/>
-            <circle cx="60" cy="20" r="8" fill="none" stroke="#00f0ff" stroke-width="3"/>
-            <circle cx="100" cy="80" r="8" fill="none" stroke="#d946ef" stroke-width="3"/>
-            <circle cx="20" cy="80" r="8" fill="none" stroke="#3b82f6" stroke-width="3"/>
-            <line x1="60" y1="32" x2="60" y2="48" stroke="#00f0ff" stroke-width="3"/>
-            <line x1="91" y1="73" x2="70" y2="65" stroke="#d946ef" stroke-width="3"/>
-            <line x1="29" y1="73" x2="50" y2="65" stroke="#3b82f6" stroke-width="3"/>
-        </svg>
-    </div>
+        <div class="bg-logo-spin">
+            <svg viewBox="0 0 120 120" fill="none" class="spin-slow">
+                <circle cx="60" cy="60" r="12" fill="#00f0ff" filter="drop-shadow(0 0 10px #00f0ff)"/>
+                <circle cx="60" cy="20" r="8" fill="none" stroke="#00f0ff" stroke-width="3"/>
+                <circle cx="100" cy="80" r="8" fill="none" stroke="#d946ef" stroke-width="3"/>
+                <circle cx="20" cy="80" r="8" fill="none" stroke="#3b82f6" stroke-width="3"/>
+                <line x1="60" y1="32" x2="60" y2="48" stroke="#00f0ff" stroke-width="3"/>
+                <line x1="91" y1="73" x2="70" y2="65" stroke="#d946ef" stroke-width="3"/>
+                <line x1="29" y1="73" x2="50" y2="65" stroke="#3b82f6" stroke-width="3"/>
+            </svg>
+        </div>
     </section>
 
-    <!-- PAGE: MATERI -->
+    <!-- PAGE 2: MATERI -->
     <section class="page" id="page-materi">
         <div class="section-title">Materi Pembelajaran</div>
         <div class="lg materi-card tilt-card" data-detail="pengertian">
@@ -124,7 +124,6 @@
             <div class="materi-arrow">›</div>
         </div>
 
-        <!-- LOGO SPIN KOSONG -->
         <div class="bg-logo-spin">
             <svg viewBox="0 0 120 120" fill="none" class="spin-slow">
                 <circle cx="60" cy="60" r="12" fill="#00f0ff" filter="drop-shadow(0 0 10px #00f0ff)"/>
@@ -138,7 +137,7 @@
         </div>
     </section>
 
-    <!-- PAGE: TOPOLOGI -->
+    <!-- PAGE 3: TOPOLOGI -->
     <section class="page" id="page-topologi">
         <div class="section-title">Topologi Jaringan</div>
         <div class="topo-tabs">
@@ -151,7 +150,6 @@
         <div class="lg topo-view" id="topo-view"></div>
         <div class="lg topo-info" id="topo-info"></div>
 
-        <!-- LOGO SPIN KOSONG -->
         <div class="bg-logo-spin">
             <svg viewBox="0 0 120 120" fill="none" class="spin-slow">
                 <circle cx="60" cy="60" r="12" fill="#00f0ff" filter="drop-shadow(0 0 10px #00f0ff)"/>
@@ -165,25 +163,30 @@
         </div>
     </section>
 
-    <!-- PAGE: SIMULASI -->
+    <!-- PAGE 4: SIMULASI (YANG BARU) -->
     <section class="page" id="page-simulasi">
         <div class="section-title">Simulasi Data</div>
-        <div class="lg sim-box">
+        
+        <div class="lg sim-box" id="sim-box">
             <div class="sim-line" style="left:15%;width:20%"></div>
             <div class="sim-line" style="left:40%;width:20%"></div>
             <div class="sim-line" style="left:65%;width:20%"></div>
             
-            <div class="sim-node" id="s-client" style="left:6%"><div class="sim-box-icon">💻</div><span>Client</span></div>
-            <div class="sim-node" id="s-switch" style="left:31%"><div class="sim-box-icon">🔀</div><span>Switch</span></div>
-            <div class="sim-node" id="s-router" style="left:56%"><div class="sim-box-icon">📶</div><span>Router</span></div>
-            <div class="sim-node" id="s-server" style="right:6%"><div class="sim-box-icon">🗄️</div><span>Server</span></div>
+            <div class="sim-node" id="s-client" style="left:6%"><div class="sim-box-icon">💻</div><span>CLIENT</span></div>
+            <div class="sim-node" id="s-switch" style="left:31%"><div class="sim-box-icon">🔀</div><span>SWITCH</span></div>
+            <div class="sim-node" id="s-router" style="left:56%"><div class="sim-box-icon">📶</div><span>ROUTER</span></div>
+            <div class="sim-node" id="s-server" style="right:6%"><div class="sim-box-icon">🗄️</div><span>SERVER</span></div>
             
-            <div class="sim-packet" id="sim-packet"></div>
+            <div id="packet-container"></div>
         </div>
-        <div class="sim-status" id="sim-status">Siap mengirim data…</div>
+
+        <div class="terminal-log" id="terminal-log">
+            <div class="log-line text-cyan">> System ready. Waiting for input...</div>
+        </div>
+
+        <div class="sim-status" id="sim-status" style="margin-top: 10px;">Siap mengirim data…</div>
         <button class="btn-primary" id="btn-sim">Kirim Data</button>
 
-        <!-- LOGO SPIN KOSONG -->
         <div class="bg-logo-spin">
             <svg viewBox="0 0 120 120" fill="none" class="spin-slow">
                 <circle cx="60" cy="60" r="12" fill="#00f0ff" filter="drop-shadow(0 0 10px #00f0ff)"/>
@@ -197,7 +200,7 @@
         </div>
     </section>
 
-    <!-- PAGE: SPEED TEST -->
+    <!-- PAGE 5: SPEED TEST -->
     <section class="page" id="page-speed">
         <div class="section-title">Speed Test</div>
         <div class="lg tilt-card" style="padding: 24px; text-align: center; border-radius: 30px;">
@@ -231,7 +234,6 @@
             <div class="speed-note">⚠️ Ini simulasi edukasi murni di browser, bukan pengukuran server asli.</div>
         </div>
 
-        <!-- LOGO SPIN KOSONG -->
         <div class="bg-logo-spin">
             <svg viewBox="0 0 120 120" fill="none" class="spin-slow">
                 <circle cx="60" cy="60" r="12" fill="#00f0ff" filter="drop-shadow(0 0 10px #00f0ff)"/>
@@ -295,4 +297,4 @@ document.querySelectorAll('.tilt-card').forEach(card => {
 </script>
 
 </body>
-                </html>
+            </html>
