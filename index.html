@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sistem Jaringan Komputer — Edukasi</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Sistem Jaringan — Net.System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,21 +15,23 @@
     <div class="blob blob-3"></div>
 </div>
 
+<!-- INTRO ANIMATION -->
 <div id="intro">
     <svg viewBox="0 0 120 120" fill="none">
-        <circle cx="60" cy="60" r="10" fill="#22d3ee"/>
-        <circle cx="60" cy="20" r="7" fill="none" stroke="#22d3ee" stroke-width="2"/>
-        <circle cx="100" cy="80" r="7" fill="none" stroke="#67e8f9" stroke-width="2"/>
-        <circle cx="20" cy="80" r="7" fill="none" stroke="#67e8f9" stroke-width="2"/>
-        <line x1="60" y1="30" x2="60" y2="50" stroke="#22d3ee" stroke-width="2"/>
-        <line x1="93" y1="75" x2="68" y2="64" stroke="#67e8f9" stroke-width="2"/>
-        <line x1="27" y1="75" x2="52" y2="64" stroke="#67e8f9" stroke-width="2"/>
+        <circle cx="60" cy="60" r="12" fill="#00f0ff" filter="drop-shadow(0 0 15px #00f0ff)"/>
+        <circle cx="60" cy="20" r="8" fill="none" stroke="#00f0ff" stroke-width="3"/>
+        <circle cx="100" cy="80" r="8" fill="none" stroke="#d946ef" stroke-width="3"/>
+        <circle cx="20" cy="80" r="8" fill="none" stroke="#3b82f6" stroke-width="3"/>
+        <line x1="60" y1="32" x2="60" y2="48" stroke="#00f0ff" stroke-width="3"/>
+        <line x1="91" y1="73" x2="70" y2="65" stroke="#d946ef" stroke-width="3"/>
+        <line x1="29" y1="73" x2="50" y2="65" stroke="#3b82f6" stroke-width="3"/>
     </svg>
-    <h1>SISTEM JARINGAN</h1>
-    <p>Menyiapkan modul edukasi…</p>
+    <h1 style="margin-top: 24px; font-size: 1.5rem; letter-spacing: 5px; font-weight: 800; color: #fff;">NET.SYSTEM</h1>
+    <p style="margin-top: 10px; font-size: 0.8rem; color: #94a3b8; letter-spacing: 2px;">Menyiapkan modul...</p>
 </div>
 
 <div class="app">
+    <!-- HEADER -->
     <div class="header">
         <div class="header-logo">NET</div>
         <div>
@@ -39,57 +41,72 @@
     </div>
 
     <div class="search-bar">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <input type="text" placeholder="Cari materi jaringan...">
     </div>
 
-    <!-- PAGE 1: BERANDA -->
+    <!-- PAGE: BERANDA -->
     <section class="page active" id="page-home">
         <div class="hero lg">
-            <h2>Sistem Jaringan Komputer</h2>
-            <p>Sistem jaringan adalah kumpulan komputer yang saling terhubung untuk berbagi data, perangkat, dan komunikasi. Yuk pelajari dasar-dasarnya!</p>
+            <h2>Jelajahi Dunia Jaringan</h2>
+            <p>Pahami cara komputer saling terhubung, berbagi data, dan berkomunikasi dalam satu sistem yang efisien.</p>
         </div>
 
         <div class="stats-grid">
-            <div class="lg stat-card"><div class="num">5</div><div class="lbl">Jenis Jaringan</div></div>
-            <div class="lg stat-card"><div class="num">6</div><div class="lbl">Perangkat</div></div>
-            <div class="lg stat-card"><div class="num">5</div><div class="lbl">Topologi</div></div>
+            <div class="lg stat-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <div class="num">5</div>
+                <div class="lbl">Jenis</div>
+            </div>
+            <div class="lg stat-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <div class="num">7</div>
+                <div class="lbl">Perangkat</div>
+            </div>
+            <div class="lg stat-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4M7 17l3-3M17 17l-3-3"/></svg>
+                <div class="num">5</div>
+                <div class="lbl">Topologi</div>
+            </div>
         </div>
 
-        <button class="btn-primary" onclick="document.querySelector('.nav-btn[data-page=\'materi\']').click()">Mulai Belajar</button>
+        <button class="btn-primary" onclick="document.querySelector('.nav-btn[data-page=\'materi\']').click()">
+            Mulai Belajar
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
     </section>
 
-    <!-- PAGE 2: MATERI -->
+    <!-- PAGE: MATERI -->
     <section class="page" id="page-materi">
         <div class="section-title">Materi Pembelajaran</div>
-        <div class="materi-card lg" data-detail="pengertian">
+        <div class="lg materi-card" data-detail="pengertian">
             <div class="materi-icon">🌐</div>
             <div class="materi-info"><h4>Pengertian Sistem Jaringan</h4><p>Dasar-dasar jaringan komputer</p></div>
             <div class="materi-arrow">›</div>
         </div>
-        <div class="materi-card lg" data-detail="jenis">
+        <div class="lg materi-card" data-detail="jenis">
             <div class="materi-icon">📡</div>
             <div class="materi-info"><h4>Jenis-Jenis Jaringan</h4><p>PAN, LAN, MAN, WAN, WLAN</p></div>
             <div class="materi-arrow">›</div>
         </div>
-        <div class="materi-card lg" data-detail="perangkat">
+        <div class="lg materi-card" data-detail="perangkat">
             <div class="materi-icon">🖥️</div>
             <div class="materi-info"><h4>Perangkat Jaringan</h4><p>Router, Switch, Hub, Modem, dll</p></div>
             <div class="materi-arrow">›</div>
         </div>
-        <div class="materi-card lg" data-detail="caraKerja">
+        <div class="lg materi-card" data-detail="caraKerja">
             <div class="materi-icon">🔄</div>
             <div class="materi-info"><h4>Cara Kerja Jaringan</h4><p>Client-Server & Peer-to-Peer</p></div>
             <div class="materi-arrow">›</div>
         </div>
-        <div class="materi-card lg" data-detail="kelebihan">
+        <div class="lg materi-card" data-detail="kelebihan">
             <div class="materi-icon">⚖️</div>
             <div class="materi-info"><h4>Kelebihan & Kekurangan</h4><p>Pro dan kontra sistem jaringan</p></div>
             <div class="materi-arrow">›</div>
         </div>
     </section>
 
-    <!-- PAGE 3: TOPOLOGI -->
+    <!-- PAGE: TOPOLOGI -->
     <section class="page" id="page-topologi">
         <div class="section-title">Topologi Jaringan</div>
         <div class="topo-tabs">
@@ -103,48 +120,63 @@
         <div class="lg topo-info" id="topo-info"></div>
     </section>
 
-    <!-- PAGE 4: SIMULASI -->
+    <!-- PAGE: SIMULASI -->
     <section class="page" id="page-simulasi">
-        <div class="section-title">Simulasi Pengiriman Data</div>
+        <div class="section-title">Simulasi Data</div>
         <div class="lg sim-box">
-            <div class="sim-line" style="left:18%;width:18%"></div>
-            <div class="sim-line" style="left:43%;width:18%"></div>
-            <div class="sim-line" style="left:68%;width:18%"></div>
-            <div class="sim-node" id="s-client" style="left:8%"><div class="sim-box-icon">💻</div><span>Client</span></div>
-            <div class="sim-node" id="s-switch" style="left:33%"><div class="sim-box-icon">🔀</div><span>Switch</span></div>
-            <div class="sim-node" id="s-router" style="left:58%"><div class="sim-box-icon">📶</div><span>Router</span></div>
-            <div class="sim-node" id="s-server" style="right:4%"><div class="sim-box-icon">🗄️</div><span>Server</span></div>
+            <div class="sim-line" style="left:15%;width:20%"></div>
+            <div class="sim-line" style="left:40%;width:20%"></div>
+            <div class="sim-line" style="left:65%;width:20%"></div>
+            
+            <div class="sim-node" id="s-client" style="left:6%"><div class="sim-box-icon">💻</div><span>Client</span></div>
+            <div class="sim-node" id="s-switch" style="left:31%"><div class="sim-box-icon">🔀</div><span>Switch</span></div>
+            <div class="sim-node" id="s-router" style="left:56%"><div class="sim-box-icon">📶</div><span>Router</span></div>
+            <div class="sim-node" id="s-server" style="right:6%"><div class="sim-box-icon">🗄️</div><span>Server</span></div>
+            
             <div class="sim-packet" id="sim-packet"></div>
         </div>
         <div class="sim-status" id="sim-status">Siap mengirim data…</div>
         <button class="btn-primary" id="btn-sim">Kirim Data</button>
     </section>
 
-    <!-- PAGE 5: SPEED TEST -->
+    <!-- PAGE: SPEED TEST -->
     <section class="page" id="page-speed">
-        <div class="section-title">Simulasi Speed Test</div>
-        <div class="lg" style="padding: 20px; text-align: center;">
+        <div class="section-title">Speed Test</div>
+        <div class="lg" style="padding: 24px; text-align: center; border-radius: 30px;">
             <div class="gauge-box">
                 <svg viewBox="0 0 220 130">
-                    <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" stroke-linecap="round"/>
-                    <path id="g-arc" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="url(#grad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 283" style="transition: stroke-dasharray 1.4s cubic-bezier(0.4,0,0.2,1);"/>
-                    <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs>
-                    <g class="needle" id="g-needle"><line x1="110" y1="110" x2="110" y2="30" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="110" cy="110" r="5" fill="#22d3ee"/></g>
+                    <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="12" stroke-linecap="round"/>
+                    <path id="g-arc" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="url(#grad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 283" style="transition: stroke-dasharray 1.4s cubic-bezier(0.4,0,0.2,1);"/>
+                    <defs>
+                        <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#00f0ff"/>
+                            <stop offset="100%" stop-color="#3b82f6"/>
+                        </linearGradient>
+                    </defs>
+                    <g class="needle" id="g-needle">
+                        <line x1="110" y1="110" x2="110" y2="25" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="110" cy="110" r="6" fill="#00f0ff"/>
+                    </g>
                 </svg>
                 <div class="gauge-val" id="g-val">0.0 <small>Mbps</small></div>
             </div>
+            
             <div class="speed-metrics">
                 <div class="speed-metric"><div class="lbl">Download</div><div class="val" id="m-dl">—</div></div>
                 <div class="speed-metric"><div class="lbl">Upload</div><div class="val" id="m-ul">—</div></div>
                 <div class="speed-metric"><div class="lbl">Ping</div><div class="val" id="m-ping">—</div></div>
             </div>
+            
             <div class="verdict" id="verdict">Tekan mulai untuk test</div>
-            <button class="btn-primary" id="btn-speed" style="margin-top: 10px;">Mulai Test</button>
-            <div class="speed-note">⚠️ Ini simulasi edukasi di browser, bukan pengukuran server asli.</div>
+            <button class="btn-primary" id="btn-speed" style="margin-top: 10px; background: linear-gradient(135deg, #fff, #cbd5e1); color: #000; box-shadow: none;">Mulai Test</button>
+            
+            <div class="speed-note">⚠️ Ini simulasi edukasi murni di browser, bukan pengukuran server asli.</div>
         </div>
     </section>
+
 </div>
 
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
     <button class="nav-btn active" data-page="home">
         <svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/></svg>
@@ -164,7 +196,7 @@
     </button>
     <button class="nav-btn" data-page="speed">
         <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-        <span>Speed Test</span>
+        <span>Speed</span>
     </button>
 </nav>
 
@@ -174,4 +206,4 @@
 
 <script src="script.js"></script>
 </body>
-</html>
+    </html>
