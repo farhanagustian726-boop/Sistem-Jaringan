@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>NetLab — Laboratorium Jaringan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">N</span><div><b>NetLab</b><small>NETWORK LABORATORY</small></div></div>
+    <div class="nav-label">MENU UTAMA</div>
+    <button class="nav-item active" data-page="dashboard">⌂ <span>Beranda</span></button>
+    <button class="nav-item" data-page="simulator">⌘ <span>Simulator jaringan</span></button>
+    <button class="nav-item" data-page="learn">▤ <span>Materi belajar</span></button>
+    <button class="nav-item" data-page="subnet"># <span>Kalkulator subnet</span></button>
+    <div class="sidebar-bottom"><div class="status-dot"></div> Mode lokal · Tanpa login</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">NETWORK EDUCATION PLATFORM</div><h1 id="page-title">Beranda</h1></div>
+      <div class="top-actions"><span class="local-pill">● OFFLINE READY</span><button class="menu-btn" id="menuBtn">☰</button></div>
+    </header>
+
+    <section class="page active" id="dashboard">
+      <div class="hero">
+        <div class="hero-copy"><span class="tag">BELAJAR · COBA · PAHAMI</span><h2>Bangun pemahaman jaringan,<br><em>satu koneksi dalam satu waktu.</em></h2>
+        <p>Pelajari cara kerja jaringan komputer melalui materi ringkas dan simulasi interaktif. Tidak perlu akun atau server online.</p>
+        <button class="primary" data-go="simulator">Mulai simulasi <span>→</span></button></div>
+        <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core">◎</div><div class="node n1">▣</div><div class="node n2">⌁</div><div class="node n3">▤</div><div class="node n4">◉</div></div>
+      </div>
+      <div class="section-heading"><div><div class="eyebrow">MULAI DARI SINI</div><h2>Ruang belajar</h2></div><span class="muted">Pilih modul untuk mulai</span></div>
+      <div class="card-grid">
+        <article class="feature-card" data-go="simulator"><div class="card-icon purple">⌘</div><span class="card-kicker">PRAKTIK</span><h3>Simulator topologi</h3><p>Hubungkan PC, switch, router, dan server. Kirim paket untuk melihat alur data.</p><b class="card-link">Buka simulator ↗</b></article>
+        <article class="feature-card" data-go="learn"><div class="card-icon blue">▤</div><span class="card-kicker">TEORI</span><h3>Materi jaringan</h3><p>Kenali perangkat, topologi, model OSI, TCP/IP, dan protokol dasar.</p><b class="card-link">Pelajari materi ↗</b></article>
+        <article class="feature-card" data-go="subnet"><div class="card-icon green">#</div><span class="card-kicker">ALAT BANTU</span><h3>Kalkulator subnet</h3><p>Hitung network address, broadcast, rentang host, dan jumlah alamat.</p><b class="card-link">Hitung subnet ↗</b></article>
+      </div>
+      <div class="bottom-grid"><div class="panel"><div class="panel-title"><h3>Yang akan kamu pelajari</h3><span class="muted">DASAR JARINGAN</span></div><div class="learning-list"><div><span class="list-num">01</span><span><b>Perangkat jaringan</b><small>Fungsi PC, switch, router, access point</small></span><span>→</span></div><div><span class="list-num">02</span><span><b>Aliran data</b><small>Bagaimana paket berpindah antarperangkat</small></span><span>→</span></div><div><span class="list-num">03</span><span><b>Pengalamatan IP</b><small>IPv4, subnet mask, dan gateway</small></span><span>→</span></div></div></div>
+      <div class="quote-panel"><div class="quote-symbol">“</div><h3>Jaringan bukan sekadar kabel yang terhubung.</h3><p>Jaringan adalah cara perangkat saling berkomunikasi dan berbagi informasi.</p><span>NETLAB LEARNING NOTE</span></div></div>
+    </section>
+
+    <section class="page" id="simulator">
+      <div class="intro-row"><div><div class="eyebrow">PRAKTIK INTERAKTIF</div><h2>Simulator jaringan</h2><p class="muted">Pilih perangkat, susun topologi, lalu uji pengiriman paket.</p></div><button class="ghost" id="resetSim">↺ Reset topologi</button></div>
+      <div class="sim-layout">
+        <div class="panel workspace-panel"><div class="panel-title"><h3>Area kerja</h3><span class="live-label"><i></i> SIMULASI LOKAL</span></div>
+          <div class="toolbox"><span class="tool-label">TAMBAH PERANGKAT</span><button class="device-add" data-device="pc">▣ PC</button><button class="device-add" data-device="switch">▦ Switch</button><button class="device-add" data-device="router">⌁ Router</button><button class="device-add" data-device="server">▤ Server</button></div>
+          <div class="canvas-wrap"><div class="canvas-hint" id="canvasHint">Pilih perangkat di atas untuk menambahkannya ke area kerja.</div><svg id="links" class="links-layer"></svg><div id="nodes" class="nodes-layer"></div></div>
+          <div class="sim-controls"><button class="primary" id="connectMode">＋ Hubungkan perangkat</button><button class="secondary" id="sendPacket">➤ Kirim paket</button><span class="muted" id="simMessage">Tambahkan minimal dua perangkat.</span></div>
+        </div>
+        <div class="panel inspector"><div class="panel-title"><h3>Panel kontrol</h3><span class="muted">PROPERTI</span></div><div id="inspectorContent"><div class="empty-state"><div>⌖</div><b>Belum ada perangkat dipilih</b><p>Klik perangkat pada area kerja untuk melihat informasinya.</p></div></div>
+          <div class="packet-log"><h4>Log aktivitas</h4><div id="logItems"><p class="log-empty">Aktivitas simulasi akan muncul di sini.</p></div></div>
+        </div>
+      </div>
+      <div class="panel osi-panel"><div class="panel-title"><h3>Perjalanan paket data</h3><span class="muted">MODEL OSI · 7 LAYER</span></div><div class="osi-flow" id="osiFlow"><div class="osi-step"><b>7</b><span>Aplikasi</span></div><div class="osi-step"><b>6</b><span>Presentasi</span></div><div class="osi-step"><b>5</b><span>Sesi</span></div><div class="osi-step"><b>4</b><span>Transport</span></div><div class="osi-step"><b>3</b><span>Jaringan</span></div><div class="osi-step"><b>2</b><span>Data Link</span></div><div class="osi-step"><b>1</b><span>Fisik</span></div></div><p class="muted small" id="osiCaption">Tekan “Kirim paket” untuk melihat gambaran proses enkapsulasi data.</p></div>
+    </section>
+
+    <section class="page" id="learn">
+      <div class="eyebrow">PUSAT PENGETAHUAN</div><h2>Materi belajar</h2><p class="muted">Konsep penting jaringan komputer, disusun dari dasar.</p>
+      <div class="lesson-layout"><div class="lesson-menu" id="lessonMenu"><button class="lesson-tab active" data-lesson="devices">Perangkat jaringan</button><button class="lesson-tab" data-lesson="topology">Topologi jaringan</button><button class="lesson-tab" data-lesson="osi">Model OSI</button><button class="lesson-tab" data-lesson="tcp">TCP/IP & protokol</button><button class="lesson-tab" data-lesson="ip">Alamat IP</button></div><article class="panel lesson-content" id="lessonContent"></article></div>
+    </section>
+
+    <section class="page" id="subnet">
+      <div class="eyebrow">ALAT BANTU BELAJAR</div><h2>Kalkulator subnet IPv4</h2><p class="muted">Masukkan alamat IPv4 dan prefix untuk melihat pembagian jaringan.</p>
+      <div class="subnet-layout"><div class="panel subnet-form"><h3>Konfigurasi jaringan</h3><label for="ipInput">Alamat IPv4</label><input id="ipInput" value="192.168.1.10" placeholder="192.168.1.10"><label for="prefixInput">Prefix CIDR</label><select id="prefixInput"></select><button class="primary full" id="calculateSubnet">Hitung subnet →</button><p class="form-error" id="subnetError"></p></div><div class="panel subnet-results"><div class="panel-title"><h3>Hasil perhitungan</h3><span class="muted">HASIL LOKAL</span></div><div id="subnetOutput" class="result-grid"><div class="empty-state"><div>#</div><b>Menunggu input</b><p>Hasil subnet akan tampil di sini.</p></div></div></div></div>
+    </section>
+
+    <section class="developer-card" aria-labelledby="developer-title">
+      <div class="developer-avatar" aria-hidden="true">F</div>
+      <div class="developer-copy">
+        <div class="eyebrow">DIBANGUN DAN DIKEMBANGKAN OLEH</div>
+        <h2 id="developer-title">Farhan</h2>
+        <p>Developer NetLab · Network Education Platform</p>
+        <span class="developer-note">Belajar jaringan komputer, mulai dari konsep dasar hingga simulasi.</span>
+      </div>
+      <div class="developer-contact">
+        <div class="eyebrow">HUBUNGI DEVELOPER</div>
+        <a class="contact-link" href="mailto:farhanagustian726@gmail.com" aria-label="Kirim email ke Farhan">
+          <span class="contact-icon email-icon">✉</span><span><b>Email</b><small>farhanagustian726@gmail.com</small></span><span class="contact-arrow">↗</span>
+        </a>
+        <a class="contact-link" href="https://www.instagram.com/farhann-haha/" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram Farhan">
+          <span class="contact-icon instagram-icon">◎</span><span><b>Instagram</b><small>@farhann-haha</small></span><span class="contact-arrow">↗</span>
+        </a>
+        <a class="contact-link" href="https://wa.me/6285143141300" target="_blank" rel="noopener noreferrer" aria-label="Hubungi Farhan melalui WhatsApp">
+          <span class="contact-icon whatsapp-icon">◉</span><span><b>WhatsApp</b><small>+62 851-4314-1300</small></span><span class="contact-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+    <footer>NETLAB © <span id="footerYear">2026</span> <span>Developed by Farhan · Belajar jaringan komputer</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
